@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ብሪጅ አካዳሚ - ዘመናዊ የትምህርት ቤት ዌብሳይት | Prime Bridge Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Ethiopic + Latin font pairing & smooth scroll */
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Prime Bridge Academy Logo + Title -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goToPage(1)">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-700 via-blue-900 to-amber-500 p-0.5 shadow-md shrink-0">
+            <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center text-center leading-none">
+              <span class="text-[9px] font-extrabold text-blue-900">PRIME</span>
+              <span class="text-[8px] font-extrabold text-amber-600">BRIDGE</span>
+            </div>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight">
+              ብሪጅ አካዳሚ • Prime Bridge Academy
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500">
+              Learn • Grow • Achieve • Academic Year 2019 E.C.
+            </p>
+          </div>
+        </div>
+
+        <!-- Top Controls: Cloud Status, Short Share Link, Director Status, Prev / Page / Next -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-blue-50 text-blue-900 border border-blue-200">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            Cloud በመገናኘት ላይ...
+          </span>
+          <button
+            type="button"
+            onclick="copyParentShareLink()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 transition"
+          >
+            🔗 አጭር ሊንክ ቅዳ
+          </button>
+          <span id="headerDirectorStatusBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">
+            🔒 ዳይሬክተር ተቆልፏል
+          </span>
+          <button
+            id="headerPrevBtn"
+            type="button"
+            onclick="prevPage()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            ← ተመለስ
+          </button>
+          <span id="headerPageIndicator" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-900 text-xs font-bold tabular-nums">
+            1 / 3
+          </span>
+          <button
+            id="headerNextBtn"
+            type="button"
+            onclick="nextPage()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-xs disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            ቀጣይ →
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Separate Section Tabs -->
+      <div class="space-y-1.5">
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="stepProgressBarFill" class="h-full bg-gradient-to-r from-blue-700 via-teal-600 to-amber-500 transition-all duration-300 w-1/3"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onclick="goToPage(1)"
+            data-step-btn="1"
+            class="step-jump-btn px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition bg-blue-700 text-white"
+          >
+            1. ራዕይ፣ ተልዕኮ፣ ዓላማ እና ግባችን
+          </button>
+          <button
+            type="button"
+            onclick="goToPage(2)"
+            data-step-btn="2"
+            class="step-jump-btn px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            2. የተማሪ መፈለጊያ እና ፎቶ/ውጤት
+          </button>
+          <button
+            type="button"
+            onclick="goToPage(3)"
+            data-step-btn="3"
+            class="step-jump-btn px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            3. የክፍል ሮስተር፣ ትንተና እና ዳይሬክተር
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-full px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 no-print">
+    <span id="toastMessage"></span>
+    <button type="button" onclick="hideToast()" class="text-current opacity-70 hover:opacity-100 font-bold px-1">✕</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: ዋና ገጽ — 3D ትዕይንት፣ ሎጎ፣ ራዕይ/ተልዕኮ እና ዓላማ/ግባችን         -->
+    <!-- =================================================================== -->
+    <section id="page1Section" class="space-y-6">
+      <!-- Hero Banner with Prime Bridge Academy Badge + Interactive Three.js 3D Scene -->
+      <div class="rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-teal-900 text-white p-5 sm:p-8 shadow-xl border border-amber-400/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-3.5">
+              <!-- Prime Bridge Academy Emblem SVG -->
+              <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-md" aria-label="Prime Bridge Academy Logo">
+                <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#f59e0b" stroke-width="5" />
+                <circle cx="60" cy="60" r="49" fill="none" stroke="#1d4ed8" stroke-width="2" />
+                <path d="M24 72 L60 54 L96 72 L60 90 Z" fill="#1e3a8a" />
+                <path d="M36 78 L36 92 C36 97 84 97 84 92 L84 78" fill="#1d4ed8" />
+                <circle cx="92" cy="74" r="3.5" fill="#fbbf24" />
+                <line x1="92" y1="74" x2="92" y2="90" stroke="#fbbf24" stroke-width="2.5" />
+                <path d="M26 42 Q60 22 94 42" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" />
+                <text x="60" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">PRIME BRIDGE</text>
+                <text x="60" y="109" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">LEARN • GROW • ACHIEVE</text>
+              </svg>
+              <div>
+                <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950 mb-1">
+                  Bridging Knowledge to a Better Future
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                  ብሪጅ አካዳሚ • Prime Bridge Academy
+                </h2>
+              </div>
+            </div>
+
+            <p class="text-blue-100 text-xs sm:text-sm leading-relaxed">
+              የብሪጅ ሃዲስ ሁለተኛ ደረጃ ትምህርት ቤት የትምህርት ጥራትን፣ መልካም ስነ-ምግባርን እና ግልጽ የContinuous Assessment ውጤት አያያዝን በማጠናከር የተማሪዎችን ፎቶና ውጤት በቀላሉ ለወላጆች ያቀርባል።
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="goToPage(2)"
+                class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition"
+              >
+                🔍 የተማሪ ፎቶና ውጤት ፈልግ
+              </button>
+              <button
+                type="button"
+                onclick="goToPage(3)"
+                class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold transition"
+              >
+                📋 የክፍል ሮስተርና ትንተና
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Canvas (Three.js) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-amber-400/50 bg-slate-950/80 h-52 sm:h-60 shadow-inner">
+              <canvas id="hero3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-amber-200/90 pointer-events-none">
+                <span class="bg-slate-950/70 px-2.5 py-1 rounded-lg font-semibold">🌐 3D የዕውቀት ዓለም (በማውዝ/በጣት ያሽከርክሩ)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 1A: ራዕያችን እና ተልዕኮአችን -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">ክፍል 1.1</span>
+          <h3 class="text-lg font-extrabold text-slate-900">ራዕያችን እና ተልዕኮአችን</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl border-2 border-blue-100 shadow-xs p-6 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl font-bold shrink-0">🔭</div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Vision</span>
+                <h4 class="text-lg font-extrabold text-slate-900">ራዕያችን</h4>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              በ2019 ዓ.ም እና ከዚያም በኋላ በትምህርት ጥራት፣ በዲጂታል ዘመናዊነት እና በስነ-ምግባር የላቁ ተማሪዎችን በማፍራት በአካባቢውና በሀገር አቀፍ ደረጃ ተመራጭ ሁለተኛ ደረጃ ትምህርት ቤት ሆኖ መገኘት።
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border-2 border-teal-100 shadow-xs p-6 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl font-bold shrink-0">🎯</div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Mission</span>
+                <h4 class="text-lg font-extrabold text-slate-900">ተልዕኮአችን</h4>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ቀጣይነት ያለው ምዘና በአግባቡ በመምራት፣ ብቁ መምህራንን በመደገፍ እና ከወላጆች ጋር በቅርበት በመስራት ጥራት ያለው ሁለተኛ ደረጃ ትምህርት መስጠት።
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 1B: ዓላማችን እና ግባችን -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">ክፍል 1.2</span>
+          <h3 class="text-lg font-extrabold text-slate-900">ዓላማችን እና ግባችን</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl border-2 border-amber-100 shadow-xs p-6 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-bold shrink-0">📌</div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Objective</span>
+                <h4 class="text-lg font-extrabold text-slate-900">ዓላማችን</h4>
+              </div>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+              <li>በ5 ክፍሎች (9-A, 9-B, 10-A, 10-B, 11-A) ያሉ 194 ተማሪዎችን የ1ኛ እና የ2ኛ ሴሚስተር Mark book ውጤት በትክክል መመዝገብ።</li>
+              <li>ለእያንዳንዱ ተማሪ ልዩ የ <code class="font-mono font-bold text-blue-700">BH-</code> መለያ ኮድ እና የተማሪ ፎቶ በCloud መመደብ።</li>
+              <li>ወላጆችና ተማሪዎች የራሳቸውን ፎቶና ውጤት በቀላሉ እንዲያዩ ማድረግ።</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-3xl border-2 border-indigo-100 shadow-xs p-6 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl font-bold shrink-0">🏆</div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Our Goal</span>
+                <h4 class="text-lg font-extrabold text-slate-900">ግባችን</h4>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              በ2019 ዓ.ም የተማሪዎችን አማካይ ውጤት ማሳደግ፣ በሁሉም የትምህርት ዓይነቶች ከፍተኛ ብቃት ማስመዝገብ እና ተማሪዎችን ለከፍተኛ ትምህርት ዝግጁ ማድረግ።
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats for 5 Sections -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">የ5ቱ ክፍሎች አጭር መረጃ (2019 E.C.)</h3>
+            <p class="text-xs text-slate-500">ጠቅላላ <strong id="p1TotalStudents">194</strong> ተማሪዎች በ5 ክፍሎች ተመዝግበዋል።</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-900 text-xs font-bold">
+            5 ክፍሎች • 194 ተማሪዎች
+          </span>
+        </div>
+        <div id="page1SectionsQuickStats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- Compact Bottom Pagination Bar -->
+      <div class="flex items-center justify-center gap-2 pt-1 no-print">
+        <button type="button" onclick="prevPage()" disabled class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200">←</button>
+        <button type="button" onclick="goToPage(1)" class="w-8 h-8 rounded-full text-xs font-extrabold bg-blue-700 text-white shadow-xs">1</button>
+        <button type="button" onclick="goToPage(2)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">2</button>
+        <button type="button" onclick="goToPage(3)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">3</button>
+        <button type="button" onclick="nextPage()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white transition">ቀጣይ →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: የወላጅ መግቢያ (BH ኮድ + የወላጅ ማረጋገጫ) እና የተማሪ ፎቶ/ውጤት   -->
+    <!-- =================================================================== -->
+    <section id="page2Section" class="hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-teal-900 text-white p-6 sm:p-8 shadow-xl">
+        <div class="max-w-4xl mx-auto text-center space-y-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-100 border border-white/20">
+            ክፍል 2 • የተማሪ መፈለጊያ እና የወላጅ ፖርታል (ፎቶ/ውጤት)
+          </span>
+          <h2 class="text-xl sm:text-3xl font-extrabold leading-snug">
+            የተማሪውን ልዩ BH ኮድ እና የወላጅ ስልክ ቁጥር ያስገቡ
+          </h2>
+          <p class="text-blue-200 text-xs sm:text-sm max-w-2xl mx-auto">
+            ለምሳሌ <code class="bg-white/15 px-2 py-0.5 rounded font-mono text-amber-300">BH-09A-001</code> እና በትምህርት ቤቱ የተመዘገበውን የወላጅ ስልክ ቁጥር ያስገቡ። እያንዳንዱ ወላጅ የራሱን ተማሪ ፎቶ እና የተፖሰተ ውጤት ብቻ ያያል።
+          </p>
+        </div>
+
+        <!-- Parent Verification Form (Shown when Parent is NOT yet verified & Director is locked) -->
+        <div id="parentLoginCard" class="max-w-2xl mx-auto mt-5 bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border border-blue-200 space-y-4">
+          <form onsubmit="handleParentVerificationSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="parentBhCodeInput" class="block text-xs font-bold text-slate-700 mb-1">1. የተማሪ BH ኮድ *</label>
+              <input
+                id="parentBhCodeInput"
+                type="text"
+                required
+                placeholder="ምሳሌ፡ BH-09A-001"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+            <div>
+              <label for="parentVerifyPhoneInput" class="block text-xs font-bold text-slate-700 mb-1">2. የወላጅ ስልክ ቁጥር (ማረጋገጫ) *</label>
+              <input
+                id="parentVerifyPhoneInput"
+                type="tel"
+                required
+                placeholder="ምሳሌ፡ 0911234567"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p class="text-[11px] text-slate-500">
+                ወላጆች ውጤቱን ማየት ብቻ ይችላሉ፤ ማስተካከል ወይም ፖስት ማድረግ አይችሉም።
+              </p>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-sm transition"
+              >
+                🔍 ፈልግ እና ውጤት እይ
+              </button>
+            </div>
+          </form>
+
+          <p id="parentLoginErrorText" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
+        </div>
+
+        <!-- Active Parent Session Bar -->
+        <div id="parentVerifiedBar" class="hidden max-w-3xl mx-auto mt-5 bg-emerald-950/60 border border-emerald-400/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-400 text-slate-950 font-extrabold flex items-center justify-center">✓</span>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-white">
+                ተረጋግጧል • የተመደበ ተማሪ: <span id="verifiedParentStudentCode" class="font-mono text-amber-300"></span>
+              </p>
+              <p class="text-[11px] text-emerald-200">ሌሎች ተማሪዎች ለግላዊነት ጥበቃ ተደብቀዋል።</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="logoutParentSession()"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition"
+          >
+            🚪 ውጣ (ሌላ BH ኮድ ፈልግ)
+          </button>
+        </div>
+
+        <!-- Director Search Bar (Only shown when Director PIN is unlocked) -->
+        <div id="directorPage2FilterBar" class="hidden pt-4 max-w-3xl mx-auto flex flex-col sm:flex-row gap-2.5">
+          <select
+            id="p2SectionFilter"
+            onchange="renderPage2SearchResults()"
+            class="px-4 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm border-2 border-blue-400/40 focus:outline-none focus:border-amber-400"
+          >
+            <option value="ALL">ሁሉም ክፍሎች (194)</option>
+            <option value="9-A">Grade 9-A (41)</option>
+            <option value="9-B">Grade 9-B (41)</option>
+            <option value="10-A">Grade 10-A (34)</option>
+            <option value="10-B">Grade 10-B (30)</option>
+            <option value="11-A">Grade 11-A (48)</option>
+          </select>
+
+          <div class="flex-1 flex items-center bg-white rounded-2xl shadow-lg p-1.5 border-2 border-blue-400/40 focus-within:border-amber-400 transition">
+            <div class="pl-3 pr-2 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <input
+              id="p2SearchInput"
+              type="text"
+              oninput="renderPage2SearchResults()"
+              placeholder="የተማሪ ሙሉ ስም ወይም BH ኮድ ይጻፉ..."
+              class="w-full py-2 px-2 text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none bg-transparent"
+            />
+            <button
+              id="p2ClearSearchBtn"
+              type="button"
+              onclick="clearPage2Search()"
+              class="hidden px-3 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800"
+            >
+              ✕
+            </button>
+            <button
+              type="button"
+              onclick="renderPage2SearchResults()"
+              class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shrink-0 transition"
+            >
+              ፈልግ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page2ResultsWrapper" class="hidden bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 id="p2ResultsHeading" class="text-base sm:text-xl font-extrabold text-slate-900">
+              የተማሪዎች ዝርዝር፣ BH ኮድ፣ ፎቶ እና Mark Book ውጤት
+            </h3>
+            <p class="text-xs text-slate-500">
+              በዳይሬክተሩ ፒን ተከፍቶ <strong>«📢 ፖስት አድሚን»</strong> የተደረገ የተማሪ ፎቶ እና የ13 ትምህርቶች Mark book ሰንጠረዥ ይታያል።
+            </p>
+          </div>
+          <span id="p2ResultsBadge" class="px-3 py-1 rounded-full bg-blue-50 text-blue-900 text-xs font-bold tabular-nums"></span>
+        </div>
+
+        <div id="page2StudentCardsContainer" class="space-y-5"></div>
+      </div>
+
+      <!-- Compact Bottom Pagination Bar -->
+      <div class="flex items-center justify-center gap-2 pt-1 no-print">
+        <button type="button" onclick="prevPage()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300">← ተመለስ</button>
+        <button type="button" onclick="goToPage(1)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">1</button>
+        <button type="button" onclick="goToPage(2)" class="w-8 h-8 rounded-full text-xs font-extrabold bg-blue-700 text-white shadow-xs">2</button>
+        <button type="button" onclick="goToPage(3)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">3</button>
+        <button type="button" onclick="nextPage()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white transition">ቀጣይ →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: የክፍል በክፍል ሮስተር፣ ትንተና፣ Transfer Sheet እና ዳይሬክተር   -->
+    <!-- =================================================================== -->
+    <section id="page3Section" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-blue-700">ክፍል 3 • የክፍል ሮስተር፣ ትንተና፣ Transfer Sheet እና ዳይሬክተር</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
+              የክፍል በክፍል ሮስተር (Section by Section)
+            </h2>
+            <p class="text-xs text-slate-500">
+              ክፍል ይምረጡ (<code class="font-mono">9-A</code>, <code class="font-mono">9-B</code>, <code class="font-mono">10-A</code>, <code class="font-mono">10-B</code>, <code class="font-mono">11-A</code>)። ፎቶና ውጤት ለመጫንና <strong>«📢 ፖስት አድሚን»</strong> ለማለት በቅድሚያ የዳይሬክተር ፒን ያስገቡ።
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button
+              id="adminBackupBtn"
+              type="button"
+              onclick="exportFullCloudBackupJSON()"
+              class="hidden px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-bold transition"
+            >
+              🛡️ Cloud Backup
+            </button>
+            <button
+              type="button"
+              onclick="exportActiveSectionCSV()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition"
+            >
+              📥 CSV
+            </button>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition"
+            >
+              🖨️ አትም
+            </button>
+          </div>
+        </div>
+
+        <div id="sectionCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 no-print"></div>
+      </div>
+
+      <!-- Director PIN Gate Box (Original PIN UX — verified securely via Firebase Auth, ZERO hardcoded PIN in HTML/JS) -->
+      <div id="directorPinPanel" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 no-print">
+        <div id="directorPinLockedView" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-bold shrink-0">
+              🔐
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                የዳይሬክተር / አድሚን ፖርታል (PIN ያስገቡ)
+              </h3>
+              <p class="text-xs text-slate-500">
+                የተማሪና የመምህር ፎቶ አፕሎድ ለማድረግ፣ ውጤት ለማስገባት እና <strong>«📢 ፖስት አድሚን»</strong> ለማለት ፒን ያስገቡ። ያለ ፒን ማንም ተማሪ ፎቶ መጫንም ሆነ ፖስት ማድረግ አይችልም።
+              </p>
+            </div>
+          </div>
+
+          <form id="directorPinForm" onsubmit="handleDirectorPinSubmit(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <input
+              id="directorPinInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="የዳይሬክተር ፒን..."
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <button
+              id="directorPinSubmitBtn"
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-xs transition"
+            >
+              🔓 ክፈት
+            </button>
+          </form>
+        </div>
+
+        <div id="directorPinUnlockedView" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">✓</span>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">
+                የዳይሬክተር / አድሚን ፖርታል ተከፍቷል — ክፍል <span id="unlockedSectionLabel" class="text-blue-700">9-A</span>
+              </h3>
+              <p class="text-xs text-slate-500">
+                ፎቶና ውጤት አስገብተው <strong>«📢 ፖስት አድሚን»</strong> ይጫኑ (በCloud Storage & Database ይቀመጣል)።
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="publishSelectedSection()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition"
+            >
+              📢 ፖስት አድሚን
+            </button>
+            <button
+              type="button"
+              onclick="unpublishSelectedSection()"
+              class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold transition"
+            >
+              🙈 ፖስት አንሳ
+            </button>
+            <button
+              type="button"
+              onclick="lockDirectorPortal()"
+              class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition"
+            >
+              🔒 ቆልፍ
+            </button>
+          </div>
+        </div>
+
+        <p id="directorPinErrorText" class="hidden mt-3 text-xs sm:text-sm font-semibold text-rose-600">
+          ⚠️ የተሳሳተ ፒን! እባክዎ ትክክለኛውን የዳይሬክተር ፒን ያስገቡ።
+        </p>
+      </div>
+
+      <!-- Locked Notice for Students/Public -->
+      <div id="adminRosterRestrictedNotice" class="bg-amber-50 border border-amber-200 rounded-3xl p-6 text-center space-y-2">
+        <p class="text-base font-extrabold text-amber-950">🔒 የተማሪዎች ዝርዝር መረጃ እና ውጤት በዳይሬክተር ፒን ተቆልፏል</p>
+        <p class="text-xs sm:text-sm text-amber-900 max-w-2xl mx-auto">
+          ፎቶ አፕሎድ ለማድረግ እና ውጤት ፖስት ለማድረግ ከላይ የዳይሬክተር ፒን ያስገቡ። ወላጆች የልጃቸውን ውጤት ለማየት <strong>ክፍል 2</strong> ይጠቀሙ።
+        </p>
+      </div>
+
+      <!-- Active Section Roster Workspace (Only unlocked with valid Director PIN) -->
+      <div id="adminRosterWorkspace" class="hidden bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+        <!-- Teacher Name, Subject, Teacher Photo Upload & Search -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end no-print">
+          <div>
+            <label for="sectionTeacherInput" class="block text-xs font-bold text-slate-600 mb-1">የክ/ተጠሪ መምህር ስም</label>
+            <input
+              id="sectionTeacherInput"
+              type="text"
+              onchange="updateSectionField('teacherName', this.value)"
+              placeholder="የመምህር ስም..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm disabled:bg-slate-100"
+            />
+          </div>
+          <div>
+            <label for="sectionSubjectInput" class="block text-xs font-bold text-slate-600 mb-1">Subject</label>
+            <input
+              id="sectionSubjectInput"
+              type="text"
+              onchange="updateSectionField('subject', this.value)"
+              placeholder="የትምህርት አይነት..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm disabled:bg-slate-100"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">የመምህር ፎቶ</label>
+            <div id="teacherPhotoControlSlot" class="flex items-center gap-2"></div>
+          </div>
+          <div>
+            <label for="sectionStudentFilterInput" class="block text-xs font-bold text-slate-600 mb-1">በዚህ ክፍል ፈልግ</label>
+            <input
+              id="sectionStudentFilterInput"
+              type="text"
+              oninput="renderSectionRosterTable()"
+              placeholder="ስም ወይም BH-..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Mark Book Sheet Header with Teacher Photo -->
+        <div class="bg-amber-400 border-2 border-slate-900 rounded-2xl p-4 text-slate-950 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-3">
+              <div id="rosterHeaderTeacherPhotoSlot"></div>
+              <div>
+                <p>የትምህርት ቤት ስም፡ <span class="underline">ብሪጅ ሃዲስ 2ኛ ደረጃ ት/ቤት</span></p>
+                <p>የክ/ተጠሪ መምህር ስም፡ <span id="rosterHeaderTeacher" class="underline">____________</span></p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <p>ክፍል፡ <span id="rosterHeaderGrade" class="underline font-extrabold">9-A</span></p>
+              <p>የትምህርት ዘመን፡ <span class="underline">2019 ዓ.ም</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Sub-View Switchers -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button
+            type="button"
+            onclick="switchRosterSubView('roster')"
+            id="subViewBtn_roster"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 border-2 border-slate-900 transition"
+          >
+            📋 1. ዋናው ሮስተር (I, II, Ave)
+          </button>
+          <button
+            type="button"
+            onclick="switchRosterSubView('registration')"
+            id="subViewBtn_registration"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition"
+          >
+            🗂️ 2. የተማሪዎች ምዝገባ ሙሉ መረጃ
+          </button>
+          <button
+            type="button"
+            onclick="switchRosterSubView('analysis')"
+            id="subViewBtn_analysis"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition"
+          >
+            📊 3. የትምህርት ውጤት አፈጻጸም ትንተና
+          </button>
+          <button
+            type="button"
+            onclick="switchRosterSubView('transfer')"
+            id="subViewBtn_transfer"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition"
+          >
+            📑 4. Transfer Sheet (40% | 60% | 100%)
+          </button>
+        </div>
+
+        <!-- Table / Sub-View Wrapper -->
+        <div id="sectionRosterTableWrapper" class="table-scroll overflow-x-auto rounded-2xl border border-slate-400"></div>
+
+        <!-- N.B Legend -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 font-medium">
+          <span class="font-bold underline mr-1">ማሳሰቢያ፡</span>
+          እያንዳንዱ ተማሪ 3 ረድፎች (<code class="font-bold">I</code> = 1ኛ ሴሚስተር፣ <code class="font-bold">II</code> = 2ኛ ሴሚስተር፣ <code class="font-bold">Ave</code> = አማካይ) አሉት። ከ50 በታች ያመጣው ትምህርት ብዛት 0 ከሆነ እና አማካዩ ≥ 50 ከሆነ ምርመራው <strong>«ተዛውሯል!»</strong> ይላል።
+        </div>
+      </div>
+
+      <!-- Compact Bottom Pagination Bar -->
+      <div class="flex items-center justify-center gap-2 pt-1 no-print">
+        <button type="button" onclick="prevPage()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300">← ተመለስ</button>
+        <button type="button" onclick="goToPage(1)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">1</button>
+        <button type="button" onclick="goToPage(2)" class="w-8 h-8 rounded-full text-xs font-bold bg-white hover:bg-blue-50 text-slate-700 border border-slate-300">2</button>
+        <button type="button" onclick="goToPage(3)" class="w-8 h-8 rounded-full text-xs font-extrabold bg-blue-700 text-white shadow-xs">3</button>
+        <button type="button" onclick="nextPage()" disabled class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200">→</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Score & Student Details Editor -->
+  <div id="scoreEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-blue-950 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">የተማሪ መረጃ እና የ13 ትምህርቶች ሮስተር ውጤት ማስገቢያ</h3>
+          <p id="scoreModalSubtitle" class="text-xs text-blue-200 font-mono">BH-09A-001</p>
+        </div>
+        <button type="button" onclick="closeScoreEditorModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="scoreModalCodeBadge" class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 font-mono text-xs font-bold">BH-09A-001</span>
+              <span id="scoreModalSectionBadge" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold">Grade 9-A</span>
+              <span id="scoreModalPublishBadge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">ረቂቅ</span>
+            </div>
+            <h4 id="scoreModalStudentName" class="text-lg font-bold text-slate-900">Student Name</h4>
+          </div>
+        </div>
+
+        <div id="scoreModalFieldsContainer"></div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 font-medium">
+          <span class="font-bold underline mr-1">13 ትምህርቶች፡</span>
+          Amharic | English | Maths | Physics | Chemistry | Biology | Geography | History | Citizen | Economics | IT | Art | Agri
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeScoreEditorModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            ተመለስ
+          </button>
+          <button type="button" onclick="saveScoreEditorModal(false)" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-xs transition">
+            💾 Cloud ላይ አስቀምጥ (ረቂቅ)
+          </button>
+          <button type="button" onclick="saveScoreEditorModal(true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition">
+            📢 ፖስት አድሚን
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2019 E.C. Prime Bridge Academy (ብሪጅ አካዳሚ) • Learn • Grow • Achieve</p>
+      <p>የተማሪዎች BH ኮድ፣ የተማሪና መምህር ፎቶ እና Mark Book ምዘና ሥርዓት</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE CLOUD DATABASE, PHOTO STORAGE & PIN AUTHENTICATION           -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      collection,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytes,
+      getDownloadURL,
+      deleteObject
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    // =========================================================================
+    // 1. CLOUD CONFIGURATION (Injected by runtime OR replace with your Firebase Config)
+    // =========================================================================
+    const FALLBACK_FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // Internal Firebase Admin account mapped behind the Director PIN (never contains the PIN itself!)
+    const DIRECTOR_AUTH_ACCOUNT = "director@primebridgeacademy.edu.et";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'prime-bridge-academy-2019ec';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : FALLBACK_FIREBASE_CONFIG;
+
+    const isConfigured = firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('YOUR_');
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let storage = null;
+
+    if (isConfigured) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      storage = getStorage(app);
+    }
+
+    // =========================================================================
+    // 2. CONSTANTS & EXACT 194 STUDENTS ACROSS 5 CLASS SECTIONS
+    // =========================================================================
+    const TOTAL_PAGES = 3;
+    const SECTION_ORDER = ['9-A', '9-B', '10-A', '10-B', '11-A'];
+    const SECTION_CODE_PREFIX = {
+      '9-A': 'BH-09A',
+      '9-B': 'BH-09B',
+      '10-A': 'BH-10A',
+      '10-B': 'BH-10B',
+      '11-A': 'BH-11A'
+    };
+
+    const ROSTER_SUBJECTS = [
+      { key: 'amharic', label: 'Amharic' },
+      { key: 'english', label: 'English' },
+      { key: 'maths', label: 'Maths' },
+      { key: 'physics', label: 'Physics' },
+      { key: 'chemistry', label: 'Chemistry' },
+      { key: 'biology', label: 'Biology' },
+      { key: 'geography', label: 'Geography' },
+      { key: 'history', label: 'History' },
+      { key: 'citizen', label: 'Citizen' },
+      { key: 'economics', label: 'Economics' },
+      { key: 'it', label: 'IT' },
+      { key: 'art', label: 'Art' },
+      { key: 'agri', label: 'Agri' }
+    ];
+
+    const RAW_ROSTERS = {
+      '9-A': {
+        gradeLabel: '9-A',
+        students: [
+          ['Afomeya Dereje Kassaye', 'F'],
+          ['Ahlam Agraw Jibril', 'F'],
+          ['Alexander Mengistu Tafere', 'M'],
+          ['Alia Muhamed  Mahamed', 'F'],
+          ['Amanuel Eyayaw Birhanu', 'M'],
+          ['Amanuel Tesfahun Nigusie', 'M'],
+          ['Amen Maru Kide', 'F'],
+          ['Aniya Biniyam Ayele', 'M'],
+          ['Aymen Muktar Yesufe', 'M'],
+          ['Bahadin Abduleselam Temime', 'M'],
+          ['Behaliu Gedamu Wassie', 'M'],
+          ['Bilene Tigabu Yalew', 'F'],
+          ['Beminet Birhanue Abebaw', 'F'],
+          ['Betselot Belay Masresha', 'M'],
+          ['Bilale Mebratu Ebrhaim', 'M'],
+          ['Danawit Yirga Asimamaw', 'F'],
+          ['Dawit Getu Gebeyehu', 'M'],
+          ['Elshaday Tadese Shumet', 'F'],
+          ['Epitisem Jemal Nurusien', 'F'],
+          ['Eyob  Birhan Awoke', 'M'],
+          ['Fikerte Almeshet Alemayehu', 'M'],
+          ['Fijedin Nurusien Ayehu', 'M'],
+          ['Habtamu  Assefa   Dereje', 'F'],
+          ['Hezrone Anteneh Getahyn', 'F'],
+          ['Hibist Abaye Semachew', 'F'],
+          ['Lakech Temesgen Abaye', 'F'],
+          ['Lina Ahamed  Husien', 'F'],
+          ['Mathiwose Jemberu Getachew', 'F'],
+          ['Mehamed Ali Saleh', 'F'],
+          ['Mekilit Moges Abebe', 'M'],
+          ['Mekilit Worku  Gizachew', 'F'],
+          ['Nahom Berhanu Beza', 'F'],
+          ['Nardose Tsegaye Mulatu', 'F'],
+          ['Newale  Hamude  Elselman', 'M'],
+          ['Rute Habtamu Gesesew', 'M'],
+          ['Simeone Melkamu Tegegn', 'F'],
+          ['Sudays Mehamedkemal Abubeker', 'F'],
+          ['Tesnim Muhamed Ebre', 'F'],
+          ['Tigist Ayenew Guale', 'F'],
+          ['Yabsera Birhanu  Fisseha', 'F'],
+          ['Yabsera Shebabew Tsegaye', 'F']
+        ]
+      },
+      '9-B': {
+        gradeLabel: '9-B',
+        students: [
+          ['Adonais Semeneh Adugna', 'F'],
+          ['Ali seid Mehamed', 'F'],
+          ['Amanuel Tefera Assefa', 'F'],
+          ['Amir Kedir Alemu', 'F'],
+          ['Atseda Chaklu  Shimelashi', 'F'],
+          ['Betelihem Emru  Ferw', 'F'],
+          ['Betelihem Worku Negusie', 'F'],
+          ['Biniyam Teferi Tadele', 'F'],
+          ['Birtukan Ashagre  Haylu', 'F'],
+          ['Biruk  Aserat Desta', 'F'],
+          ['Biruk  Getachew Addisu', 'F'],
+          ['Cheru Moila Adane', 'F'],
+          ['Eldana Kibret Nigusu', 'F'],
+          ['Elishaday Bereket Fenta', 'F'],
+          ['Fikir Degu Gezahagn', 'F'],
+          ['Fthal –mubin  Mosa Yasien', 'F'],
+          ['Gelila Aleminew Mamo', 'F'],
+          ['Hiliana  Tewdrose Webante', 'F'],
+          ['Koirodina Birahane Asmamaw', 'F'],
+          ['Makiba Habtamu Tekelay', 'F'],
+          ['Mekedes Desta', 'F'],
+          ['Mekides  Asterye  Wagnew', 'F'],
+          ['Melika Abidulkadir Amane', 'F'],
+          ['Merafe Tarekegne Abebe', 'M'],
+          ['Metmiku yohanes Tadese', 'M'],
+          ['Mikiase Alemayheu Tadese', 'M'],
+          ['Mikiase Alemenew Asemamaw', 'M'],
+          ['Natenale Adane Belaye', 'M'],
+          ['Natnael Giruma Haile', 'M'],
+          ['Neseredin Abudu  Ademe', 'M'],
+          ['Neseredin Seid Hassen', 'M'],
+          ['Robel Yemane Mulu', 'M'],
+          ['Saron Berhanu Gedefaw', 'M'],
+          ['Setutawe Terefe', 'M'],
+          ['Soliana Sisay Aderajaw', 'M'],
+          ['Tesge denegel Misganaw Jemberu', 'M'],
+          ['Yabsera Gemach Debasu', 'M'],
+          ['Yesak Tesfhaun  Gebre', 'M'],
+          ['Yesemake Engidaw Wagaw', 'M'],
+          ['Yohana Samuel Mulegeta', 'M'],
+          ['Yonatan Sitotaw', 'M']
+        ]
+      },
+      '10-A': {
+        gradeLabel: '10-A',
+        students: [
+          ['Abdureofe Mulat Muhamud', 'M'],
+          ['Abeba Derso', 'F'],
+          ['Abenezer Gezahegn', 'F'],
+          ['Amira Kedir Alemu', 'F'],
+          ['Amira Nurusien Muhmed', 'F'],
+          ['Bezawit Birhanue Shiferaw', 'F'],
+          ['Danawit Fasil Yohanes', 'F'],
+          ['Efrata Aberham Walelegn', 'F'],
+          ['Ekiram Eshete Muhamed', 'F'],
+          ['Ekiram Salih Mola', 'F'],
+          ['Eman Gethaun Ade', 'F'],
+          ['Hawulet Yehaya Mehamed', 'F'],
+          ['Helen Habtamu', 'M'],
+          ['Hlina Dagnachew Fente', 'M'],
+          ['Kaleabe Wosagn Birara', 'F'],
+          ['Kiduse Sitotaw Mulugeta', 'F'],
+          ['Lina Abidurahim Muhamed', 'F'],
+          ['Masho Tsega Resekay', 'F'],
+          ['Mekdese Nega Demele', 'M'],
+          ['Mikiase Binyam Berehe', 'F'],
+          ['Milidiyana Anane Mola', 'F'],
+          ['Nobele Abreham Sisay', 'F'],
+          ['Rabia Husien Dawude', 'M'],
+          ['Robel Samuwel Tamrat', 'F'],
+          ['Selihome Dagnachew Serbesa', 'M'],
+          ['Semione Tendy Mekuriaw', 'M'],
+          ['Sertse Beza Tena', 'M'],
+          ['Suwaliha Musetofa Muche', 'F'],
+          ['Tomas Abreham Birhanu', 'F'],
+          ['Tsadikan Azemru Chekol', 'F'],
+          ['Wongel Yohanes', 'F'],
+          ['Yalemwork Tefere', 'M'],
+          ['Yordanose Habtie Alemnew', 'F'],
+          ['Zerework Tarkegn Markehna', 'M']
+        ]
+      },
+      '10-B': {
+        gradeLabel: '10-B',
+        students: [
+          ['Abdela Adem Isa', 'M'],
+          ['Abel Fentabel Sele', 'M'],
+          ['Abreham Abebaw', 'M'],
+          ['Adeno  Asefa', 'M'],
+          ['Bekalu Zewdu Demele', 'M'],
+          ['Biruk Getahun Simegnew', 'M'],
+          ['Biruk Kasahun Tsegaw', 'M'],
+          ['Bitania Birhanu Beze', 'F'],
+          ['Eden Agmas Ayalew', 'F'],
+          ['Ekiram. Tefera Yasin', 'F'],
+          ['Eyobe Takele Abegaze', 'F'],
+          ['Feruza Saleh Sisay', 'F'],
+          ['Hana Tadess', 'F'],
+          ['Haymanot Tezera Tesfahun', 'F'],
+          ['Haymanote Bitwoded Eshete', 'F'],
+          ['Ikrem Nejat Yesufe', 'F'],
+          ['Kawser Musetofa Ali', 'F'],
+          ['Leyu Kenefe', 'F'],
+          ['Mehebuba Esa Abate', 'F'],
+          ['Miekidelawit Ayelegn Derso', 'F'],
+          ['Mizan Wassie Tesfaye', 'F'],
+          ['Mngrish Mebratu', 'F'],
+          ['Nebeyu Nesredien Seide', 'M'],
+          ['Rute Mareye Amsalu', 'F'],
+          ['Sara Ayele Jago', 'F'],
+          ['Seid Usman Deju', 'F'],
+          ['Soliana Abera Mikael', 'F'],
+          ['Yedidia Kasahun Awole', 'M'],
+          ['Yodahe Tewulachew Adimasu', 'M'],
+          ['Yosefe Desalegn Mulugeta', 'M']
+        ]
+      },
+      '11-A': {
+        gradeLabel: '11-A',
+        students: [
+          ['Abrham Zelalem Hunegnaw', 'M'],
+          ['Amanuel Ezezew Tesfu', 'M'],
+          ['Amanuel Tesfahun', 'M'],
+          ['Andebet Nega Demle', 'M'],
+          ['Atsede Gebre Ayanaw', 'F'],
+          ['Aynadis Melese Tsega', 'F'],
+          ['Azeb Mengstu Yimer', 'F'],
+          ['Barock Mesfin Beyene', 'M'],
+          ['Beimnet Aschalew G/Egziabher', 'F'],
+          ['Betselot Adane Moges', 'F'],
+          ['Biniyam Kassahun Muhamed', 'M'],
+          ['Bitaniya Kassahun', 'F'],
+          ['Dawit Wondalem Desalegn', 'M'],
+          ['Efrata Getahun', 'F'],
+          ['Ermias Fkedie Gebyhu', 'M'],
+          ['Feven Zemene Azanaw', 'F'],
+          ['Fiker Kassahun Eshetie', 'M'],
+          ['Habtamu Tesfaye Teshager', 'M'],
+          ['Hajer Ahmed Dawd', 'F'],
+          ['Hana Fentahun Zemene', 'M'],
+          ['Hanan Muhammed Abdurahman', 'F'],
+          ['Hayat Kemal Fentahun', 'F'],
+          ['Hildana Ayenew Alehegn', 'F'],
+          ['Kalkidan Abraraw Maru', 'F'],
+          ['Kalkidan Ashenafi Gezahegn', 'F'],
+          ['Mastewal Moges Ferede', 'F'],
+          ['Mehbuba Hasen Ali', 'F'],
+          ['Mulunesh Ayal Getachew', 'F'],
+          ['Natnael Gebru Gebeyehu', 'M'],
+          ['Natnael Hailu G/medin', 'M'],
+          ['Natnael Shumye W/slasie', 'M'],
+          ['Nazrawit Dagnachew Serbesa', 'F'],
+          ['Rabiya Jibril', 'F'],
+          ['Samiya Yesuf Dawd', 'F'],
+          ['Samuel Gizachew Yilma', 'M'],
+          ['Selam Getnet Adane', 'F'],
+          ['Soliyana Bekele Mezgebu', 'F'],
+          ['Surafel Legese Kasay', 'M'],
+          ['Temesgen Tesfaye Jember', 'M'],
+          ['Tensae Alemnew Jegnaw', 'M'],
+          ['Tewodros Destaw Muche', 'M'],
+          ['Wendweson Wannaw Molla', 'M'],
+          ['yalemwork Gebre Shibabaw', 'F'],
+          ['Yared Alemayehu Kelem', 'M'],
+          ['Yared Misganaw Tadesse', 'M'],
+          ['Yasmin Ahmed Shikur', 'F'],
+          ['Yeabsira Asmamaw Jemere', 'F'],
+          ['Yonatan Asgedom G/Tsadik', 'M']
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. IN-MEMORY STATE & CLOUD DATABASE SYNC
+    // =========================================================================
+    let appState = null;
+    let currentPage = 1;
+    let activeSection = '9-A';
+    let activeRosterSubView = 'roster';
+    let analysisScope = 'ALL-SECTIONS';
+    let currentUser = null;
+    let isDirectorUnlocked = false;
+    let verifiedParentStudent = null;
+    let activeScoreTarget = null;
+    let unsubSectionsListener = null;
+    let unsubPublishedListener = null;
+
+    function buildStudentCode(secKey, indexOneBased) {
+      const prefix = SECTION_CODE_PREFIX[secKey] || `BH-${secKey}`;
+      return `${prefix}-${String(indexOneBased).padStart(3, '0')}`;
+    }
+
+    function createBlankSubjectsMap() {
+      const map = {};
+      ROSTER_SUBJECTS.forEach(({ key }) => {
+        map[key] = '';
+      });
+      return map;
+    }
+
+    function createBlankStudent(secKey, indexOneBased, fullName, sex) {
+      return {
+        no: indexOneBased,
+        code: buildStudentCode(secKey, indexOneBased),
+        name: fullName.trim(),
+        sex: sex || 'M',
+        age: '',
+        subCity: '',
+        parentPhone: '',
+        conduct: 'A',
+        absences1: '',
+        absences2: '',
+        transferSem1_40: '',
+        transferSem1_60: '',
+        transferSem2_40: '',
+        transferSem2_60: '',
+        photoUrl: '',
+        photoPath: '',
+        published: false,
+        sem1Subjects: createBlankSubjectsMap(),
+        sem2Subjects: createBlankSubjectsMap()
+      };
+    }
+
+    function createInitialState() {
+      const sections = {};
+      SECTION_ORDER.forEach((secKey) => {
+        sections[secKey] = {
+          teacherName: '',
+          teacherPhotoUrl: '',
+          teacherPhotoPath: '',
+          subject: '',
+          records: RAW_ROSTERS[secKey].students.map(([fullName, sex], idx) =>
+            createBlankStudent(secKey, idx + 1, fullName, sex)
+          )
+        };
+      });
+      return { academicYear: '2019 ዓ.ም', sections };
+    }
+
+    function normalizePhoneDigits(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      return digits.length >= 9 ? digits.slice(-9) : digits;
+    }
+
+    function updateCloudBadge(status, text) {
+      const badge = document.getElementById('cloudSyncBadge');
+      if (!badge) return;
+      if (status === 'connected') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span>${escapeHtml(text)}`;
+      } else if (status === 'error') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-900 border border-rose-200';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-600"></span>${escapeHtml(text)}`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-blue-50 text-blue-900 border border-blue-200';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>${escapeHtml(text)}`;
+      }
+    }
+
+    function getAdminSectionsCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'pba_sections');
+    }
+    function getAdminSectionDocRef(secKey) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'pba_sections', secKey);
+    }
+    function getPublishedStudentsCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'pba_published_students');
+    }
+    function getPublishedStudentDocRef(bhCode) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'pba_published_students', bhCode);
+    }
+
+    async function seedCloudSectionsIfEmpty() {
+      if (!db || !currentUser || !isDirectorUnlocked) return;
+      for (const secKey of SECTION_ORDER) {
+        const ref = getAdminSectionDocRef(secKey);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          await setDoc(ref, {
+            ...appState.sections[secKey],
+            updatedAt: serverTimestamp(),
+            updatedBy: currentUser.email || currentUser.uid
+          });
+        }
+      }
+    }
+
+    function startCloudListeners() {
+      if (!db || !currentUser) return;
+
+      if (unsubSectionsListener) unsubSectionsListener();
+      if (unsubPublishedListener) unsubPublishedListener();
+
+      if (isDirectorUnlocked) {
+        unsubSectionsListener = onSnapshot(
+          getAdminSectionsCollectionRef(),
+          (snapshot) => {
+            snapshot.forEach((docSnap) => {
+              const secKey = docSnap.id;
+              if (SECTION_ORDER.includes(secKey)) {
+                const data = docSnap.data();
+                const fallbackSec = createInitialState().sections[secKey];
+                appState.sections[secKey] = {
+                  teacherName: data.teacherName || '',
+                  teacherPhotoUrl: data.teacherPhotoUrl || '',
+                  teacherPhotoPath: data.teacherPhotoPath || '',
+                  subject: data.subject || '',
+                  records: Array.isArray(data.records) && data.records.length === fallbackSec.records.length
+                    ? data.records.map((r, i) => ({
+                        ...fallbackSec.records[i],
+                        ...r,
+                        no: i + 1,
+                        code: fallbackSec.records[i].code,
+                        name: fallbackSec.records[i].name,
+                        sex: fallbackSec.records[i].sex
+                      }))
+                    : fallbackSec.records
+                };
+              }
+            });
+            updateCloudBadge('connected', 'Cloud Connected (ዳይሬክተር)');
+            if (currentPage === 1) renderPage1SectionStats();
+            if (currentPage === 2) renderPage2SearchResults();
+            if (currentPage === 3) {
+              renderSectionSelectorCards();
+              syncSectionMetaInputs();
+              renderSectionRosterTable();
+            }
+          },
+          (error) => {
+            console.error('Admin sections listener error:', error);
+            updateCloudBadge('error', 'Cloud Permission Error');
+          }
+        );
+      } else {
+        unsubPublishedListener = onSnapshot(
+          getPublishedStudentsCollectionRef(),
+          (snapshot) => {
+            snapshot.forEach((docSnap) => {
+              const pub = docSnap.data();
+              const secKey = pub.secKey;
+              if (!SECTION_ORDER.includes(secKey)) return;
+              const sec = appState.sections[secKey];
+              sec.teacherName = pub.teacherName || sec.teacherName;
+              sec.teacherPhotoUrl = pub.teacherPhotoUrl || sec.teacherPhotoUrl;
+              const idx = sec.records.findIndex((r) => r.code === pub.code);
+              if (idx !== -1) {
+                sec.records[idx] = {
+                  ...sec.records[idx],
+                  ...pub,
+                  published: true
+                };
+              }
+            });
+            updateCloudBadge('connected', 'Cloud Connected');
+            if (currentPage === 2) renderPage2SearchResults();
+            if (currentPage === 3) renderSectionSelectorCards();
+          },
+          (error) => {
+            console.error('Published students listener error:', error);
+            updateCloudBadge('error', 'Cloud Offline');
+          }
+        );
+      }
+    }
+
+    async function saveSectionToCloud(secKey, silent = false) {
+      if (!db || !currentUser || !isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return false;
+      }
+      try {
+        updateCloudBadge('syncing', 'Cloud በማስቀመጥ ላይ...');
+        const secData = appState.sections[secKey];
+        await setDoc(getAdminSectionDocRef(secKey), {
+          ...secData,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.email || currentUser.uid
+        }, { merge: true });
+        updateCloudBadge('connected', 'Cloud Saved');
+        if (!silent) {
+          showToast('✅ መረጃው በCloud Database ላይ ተቀምጧል።', 'success');
+        }
+        return true;
+      } catch (err) {
+        console.error('Save section error:', err);
+        updateCloudBadge('error', 'Cloud Save Failed');
+        showToast(`⚠️ Cloud ላይ ማስቀመጥ አልተቻለም፡ ${err.message}`, 'error');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 4. DIRECTOR PIN GATE (ORIGINAL PIN VERIFIED SECURELY VIA FIREBASE AUTH)
+    // =========================================================================
+    async function handleDirectorPinSubmit(event) {
+      event.preventDefault();
+      if (!auth) {
+        showToast('⚠️ Firebase Config አልተሞላም። የማዋቀሪያ መመሪያውን ይመልከቱ።', 'error');
+        return;
+      }
+
+      const pinInput = document.getElementById('directorPinInput');
+      const enteredPin = pinInput.value.trim();
+      const errText = document.getElementById('directorPinErrorText');
+      const btn = document.getElementById('directorPinSubmitBtn');
+
+      if (!enteredPin) return;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ በማረጋገጥ ላይ...';
+      errText.classList.add('hidden');
+
+      try {
+        // Verifies the Director's existing PIN securely against Firebase Auth (zero hardcoded PIN in HTML/JS!)
+        const cred = await signInWithEmailAndPassword(auth, DIRECTOR_AUTH_ACCOUNT, enteredPin);
+        currentUser = cred.user;
+        isDirectorUnlocked = Boolean(currentUser && !currentUser.isAnonymous);
+
+        await seedCloudSectionsIfEmpty();
+        startCloudListeners();
+
+        pinInput.value = '';
+        refreshHeaderDirectorBadge();
+        syncDirectorPinUI();
+        syncSectionMetaInputs();
+        renderSectionRosterTable();
+        showToast('🔓 የዳይሬክተር ፖርታል በፒን ተከፍቷል። አሁን ፎቶ መጫንና ፖስት ማድረግ ይችላሉ።', 'success');
+      } catch (err) {
+        console.error('Director PIN verification error:', err);
+        isDirectorUnlocked = false;
+        errText.textContent = '⚠️ የተሳሳተ ፒን! እባክዎ ትክክለኛውን የዳይሬክተር ፒን ያስገቡ።';
+        errText.classList.remove('hidden');
+        pinInput.select();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔓 ክፈት';
+      }
+    }
+
+    async function lockDirectorPortal() {
+      try {
+        if (auth) {
+          await signOut(auth);
+          const anon = await signInAnonymously(auth);
+          currentUser = anon.user;
+        }
+      } catch (err) {
+        console.warn('Sign out fallback:', err);
+      }
+      isDirectorUnlocked = false;
+      startCloudListeners();
+      refreshHeaderDirectorBadge();
+      syncDirectorPinUI();
+      syncSectionMetaInputs();
+      if (currentPage === 2) renderPage2SearchResults();
+      if (currentPage === 3) renderSectionRosterTable();
+      showToast('🔒 የዳይሬክተር ፖርታል ተቆልፏል።', 'info');
+    }
+
+    function refreshHeaderDirectorBadge() {
+      const badge = document.getElementById('headerDirectorStatusBadge');
+      if (!badge) return;
+      if (isDirectorUnlocked) {
+        badge.textContent = '🔓 ዳይሬክተር ክፍት';
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900';
+      } else {
+        badge.textContent = '🔒 ዳይሬክተር ተቆልፏል';
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900';
+      }
+    }
+
+    function syncDirectorPinUI() {
+      const lockedView = document.getElementById('directorPinLockedView');
+      const unlockedView = document.getElementById('directorPinUnlockedView');
+      const secLabel = document.getElementById('unlockedSectionLabel');
+      const adminNotice = document.getElementById('adminRosterRestrictedNotice');
+      const adminWorkspace = document.getElementById('adminRosterWorkspace');
+      const backupBtn = document.getElementById('adminBackupBtn');
+
+      if (!lockedView || !unlockedView) return;
+      if (isDirectorUnlocked) {
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+        if (secLabel) secLabel.textContent = activeSection;
+        if (adminNotice) adminNotice.classList.add('hidden');
+        if (adminWorkspace) adminWorkspace.classList.remove('hidden');
+        if (backupBtn) backupBtn.classList.remove('hidden');
+      } else {
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        if (adminNotice) adminNotice.classList.remove('hidden');
+        if (adminWorkspace) adminWorkspace.classList.add('hidden');
+        if (backupBtn) backupBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. PUBLISH ("📢 ፖስት አድሚን") TO CLOUD DATABASE FOR PARENTS
+    // =========================================================================
+    async function publishSingleStudentToCloud(secKey, idx) {
+      const secState = appState.sections[secKey];
+      const rec = secState.records[idx];
+      const allMetrics = computeSectionRanks(secState.records);
+      const m = allMetrics[idx];
+
+      rec.published = true;
+      await setDoc(getPublishedStudentDocRef(rec.code), {
+        secKey,
+        no: rec.no,
+        code: rec.code,
+        name: rec.name,
+        sex: rec.sex,
+        age: rec.age || '',
+        subCity: rec.subCity || '',
+        parentPhoneNorm: normalizePhoneDigits(rec.parentPhone),
+        conduct: rec.conduct || 'A',
+        absences1: rec.absences1 || '',
+        absences2: rec.absences2 || '',
+        photoUrl: rec.photoUrl || '',
+        teacherName: secState.teacherName || '',
+        teacherPhotoUrl: secState.teacherPhotoUrl || '',
+        sem1Subjects: rec.sem1Subjects,
+        sem2Subjects: rec.sem2Subjects,
+        metrics: m,
+        published: true,
+        publishedAt: serverTimestamp(),
+        publishedBy: currentUser?.email || currentUser?.uid || 'director'
+      });
+    }
+
+    async function publishSelectedSection() {
+      if (!isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const secState = appState.sections[activeSection];
+      let postedStudents = 0;
+
+      try {
+        updateCloudBadge('syncing', 'Cloud ላይ በመፖሰት ላይ...');
+        for (let i = 0; i < secState.records.length; i++) {
+          const rec = secState.records[i];
+          if (hasAnyScore(rec) || rec.photoUrl) {
+            await publishSingleStudentToCloud(activeSection, i);
+            postedStudents++;
+          }
+        }
+        await saveSectionToCloud(activeSection, true);
+        renderSectionSelectorCards();
+        renderSectionRosterTable();
+        updateCloudBadge('connected', 'Cloud Published');
+        showToast(
+          `📢 የክፍል ${activeSection} (${postedStudents} ተማሪዎች) ፎቶና ውጤት በCloud ተፖስቷል! ወላጆች በስልካቸው ማየት ይችላሉ።`,
+          'success'
+        );
+      } catch (err) {
+        console.error('Publish section error:', err);
+        updateCloudBadge('error', 'Publish Failed');
+        showToast(`⚠️ መፖሰት አልተቻለም፡ ${err.message}`, 'error');
+      }
+    }
+
+    async function unpublishSelectedSection() {
+      if (!isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      try {
+        const secState = appState.sections[activeSection];
+        for (const rec of secState.records) {
+          if (rec.published) {
+            rec.published = false;
+            await setDoc(getPublishedStudentDocRef(rec.code), {
+              code: rec.code,
+              secKey: activeSection,
+              published: false,
+              unpublishedAt: serverTimestamp()
+            }, { merge: true });
+          }
+        }
+        await saveSectionToCloud(activeSection, true);
+        renderSectionSelectorCards();
+        renderSectionRosterTable();
+        showToast(`🙈 የክፍል ${activeSection} የተፖሰተ ውጤት ተነስቷል።`, 'info');
+      } catch (err) {
+        console.error('Unpublish error:', err);
+        showToast(`⚠️ ስህተት ተፈጥሯል፡ ${err.message}`, 'error');
+      }
+    }
+
+    // =========================================================================
+    // 6. CLOUD PHOTO STORAGE (ONLY DIRECTOR WITH PIN CAN UPLOAD OR DELETE)
+    // =========================================================================
+    function compressImageToBlob(file, onDone) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('⚠️ እባክዎ ከስልክ ጋላሪ የምስል ፋይል ይምረጡ።', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        const img = new Image();
+        img.onload = function () {
+          const maxSize = 480;
+          let w = img.width;
+          let h = img.height;
+
+          if (w > h) {
+            if (w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            }
+          } else {
+            if (h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          canvas.toBlob((blob) => {
+            if (blob) onDone(blob);
+            else showToast('⚠️ ፎቶውን ማዘጋጀት አልተቻለም።', 'error');
+          }, 'image/jpeg', 0.82);
+        };
+        img.onerror = function () {
+          showToast('⚠️ ፎቶውን ማንበብ አልተቻለም።', 'error');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onStudentGalleryFileChange(secKey, studentIdx, inputEl) {
+      if (!isDirectorUnlocked || !storage) {
+        inputEl.value = '';
+        showToast('🔒 ፎቶ ለመጫን በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const student = appState.sections[secKey].records[studentIdx];
+      showToast(`⏳ የ${student.name} ፎቶ ወደ Cloud Storage በመጫን ላይ ነው...`, 'info');
+
+      compressImageToBlob(file, async (blob) => {
+        try {
+          const path = `artifacts/${appId}/students/${secKey}/${student.code}_${Date.now()}.jpg`;
+          const fileRef = storageRef(storage, path);
+          await uploadBytes(fileRef, blob, { contentType: 'image/jpeg' });
+          const downloadUrl = await getDownloadURL(fileRef);
+
+          if (student.photoPath) {
+            try {
+              await deleteObject(storageRef(storage, student.photoPath));
+            } catch (_) {}
+          }
+
+          student.photoUrl = downloadUrl;
+          student.photoPath = path;
+
+          await saveSectionToCloud(secKey, true);
+          if (student.published) {
+            await publishSingleStudentToCloud(secKey, studentIdx);
+          }
+
+          if (currentPage === 2) renderPage2SearchResults();
+          if (currentPage === 3) renderSectionRosterTable();
+          showToast(`📷 የ${student.name} ፎቶ ተጭኗል። «📢 ፖስት አድሚን» ይጫኑ።`, 'success');
+        } catch (err) {
+          console.error('Cloud student photo upload error:', err);
+          showToast(`⚠️ ፎቶ ወደ Cloud መጫን አልተቻለም፡ ${err.message}`, 'error');
+        }
+      });
+
+      inputEl.value = '';
+    }
+
+    async function clearStudentPhoto(secKey, studentIdx) {
+      if (!isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const student = appState.sections[secKey].records[studentIdx];
+      try {
+        if (storage && student.photoPath) {
+          await deleteObject(storageRef(storage, student.photoPath));
+        }
+        student.photoUrl = '';
+        student.photoPath = '';
+        await saveSectionToCloud(secKey, true);
+        if (student.published) {
+          await publishSingleStudentToCloud(secKey, studentIdx);
+        }
+        if (currentPage === 2) renderPage2SearchResults();
+        if (currentPage === 3) renderSectionRosterTable();
+        showToast(`🗑️ የ${student.name} ፎቶ ተሰርዟል።`, 'info');
+      } catch (err) {
+        console.error('Delete student photo error:', err);
+        showToast(`⚠️ ፎቶውን መሰረዝ አልተቻለም፡ ${err.message}`, 'error');
+      }
+    }
+
+    function renderStudentPhotoFrame(rec, sizeClass = 'w-16 h-16 text-base') {
+      const url = rec && (rec.photoUrl || rec.photo);
+      if (url) {
+        return `<img src="${escapeAttr(url)}" alt="${escapeAttr(rec.name)}" onerror="this.style.display='none'" class="${sizeClass} rounded-2xl object-cover border border-slate-300 shrink-0 shadow-xs" />`;
+      }
+      const parts = String(rec?.name || '').trim().split(/\s+/);
+      const initials = parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : (parts[0] || 'BH').slice(0, 2).toUpperCase();
+      return `<div class="${sizeClass} rounded-2xl bg-blue-100 text-blue-900 font-bold flex items-center justify-center shrink-0 border border-blue-200">${escapeHtml(initials)}</div>`;
+    }
+
+    function renderStudentPhotoUploadControl(secKey, studentIdx, rec, uniquePrefix) {
+      const inputId = `${uniquePrefix}_${secKey.replace('-', '')}_${studentIdx}`;
+      if (!isDirectorUnlocked) return '';
+
+      return `
+        <div class="inline-flex items-center gap-1.5">
+          <label
+            for="${inputId}"
+            class="cursor-pointer px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-xs inline-flex items-center gap-1.5 transition"
+          >
+            <span>📷 የተማሪ ፎቶ አፕሎድ</span>
+          </label>
+          <input
+            id="${inputId}"
+            type="file"
+            accept="image/*"
+            class="sr-only"
+            onchange="onStudentGalleryFileChange('${secKey}', ${studentIdx}, this)"
+          />
+          ${rec.photoUrl ? `
+            <button
+              type="button"
+              onclick="clearStudentPhoto('${secKey}', ${studentIdx})"
+              title="ፎቶ አጥፋ"
+              class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition"
+            >
+              🗑️
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function onTeacherGalleryFileChange(inputEl) {
+      if (!isDirectorUnlocked || !storage) {
+        inputEl.value = '';
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const secState = appState.sections[activeSection];
+      showToast(`⏳ የክፍል ${activeSection} መምህር ፎቶ ወደ Cloud በመጫን ላይ...`, 'info');
+
+      compressImageToBlob(file, async (blob) => {
+        try {
+          const path = `artifacts/${appId}/teachers/${activeSection}_teacher_${Date.now()}.jpg`;
+          const fileRef = storageRef(storage, path);
+          await uploadBytes(fileRef, blob, { contentType: 'image/jpeg' });
+          const downloadUrl = await getDownloadURL(fileRef);
+
+          if (secState.teacherPhotoPath) {
+            try {
+              await deleteObject(storageRef(storage, secState.teacherPhotoPath));
+            } catch (_) {}
+          }
+
+          secState.teacherPhotoUrl = downloadUrl;
+          secState.teacherPhotoPath = path;
+          await saveSectionToCloud(activeSection, true);
+          syncSectionMetaInputs();
+          showToast(`📷 የክፍል ${activeSection} መምህር ፎቶ ተጭኗል።`, 'success');
+        } catch (err) {
+          console.error('Teacher photo upload error:', err);
+          showToast(`⚠️ መምህር ፎቶ መጫን አልተቻለም፡ ${err.message}`, 'error');
+        }
+      });
+
+      inputEl.value = '';
+    }
+
+    async function clearTeacherPhoto() {
+      if (!isDirectorUnlocked) return;
+      const secState = appState.sections[activeSection];
+      try {
+        if (storage && secState.teacherPhotoPath) {
+          await deleteObject(storageRef(storage, secState.teacherPhotoPath));
+        }
+        secState.teacherPhotoUrl = '';
+        secState.teacherPhotoPath = '';
+        await saveSectionToCloud(activeSection, true);
+        syncSectionMetaInputs();
+        showToast(`🗑️ የክፍል ${activeSection} መምህር ፎቶ ተሰርዟል።`, 'info');
+      } catch (err) {
+        showToast(`⚠️ ስህተት፡ ${err.message}`, 'error');
+      }
+    }
+
+    function renderTeacherPhotoAvatar(secState, sizeClass = 'w-12 h-12 text-base') {
+      const url = secState && (secState.teacherPhotoUrl || secState.teacherPhoto);
+      if (url) {
+        return `<img src="${escapeAttr(url)}" alt="${escapeAttr(secState.teacherName || 'Teacher')}" class="${sizeClass} rounded-2xl object-cover border border-slate-300 shrink-0 shadow-xs" />`;
+      }
+      return `<div class="${sizeClass} rounded-2xl bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0 border border-slate-300">👨‍🏫</div>`;
+    }
+
+    // =========================================================================
+    // 7. PARENT VERIFICATION & PRIVACY-PROTECTED PAGE 2 VIEW
+    // =========================================================================
+    async function handleParentVerificationSubmit(event) {
+      event.preventDefault();
+      const rawCode = document.getElementById('parentBhCodeInput').value.trim().toUpperCase();
+      const rawPhone = document.getElementById('parentVerifyPhoneInput').value.trim();
+      const normInputPhone = normalizePhoneDigits(rawPhone);
+      const errBox = document.getElementById('parentLoginErrorText');
+
+      errBox.classList.add('hidden');
+
+      if (!rawCode.startsWith('BH-') || normInputPhone.length < 9) {
+        errBox.textContent = '⚠️ እባክዎ ትክክለኛ የተማሪ BH ኮድ (ለምሳሌ BH-09A-001) እና የወላጅ ስልክ ቁጥር ያስገቡ።';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!db || !currentUser) {
+        errBox.textContent = '⚠️ የCloud ግንኙነት ገና አልተጠናቀቀም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const pubSnap = await getDoc(getPublishedStudentDocRef(rawCode));
+        if (!pubSnap.exists() || !pubSnap.data().published) {
+          errBox.textContent = `⚠️ ለኮድ "${rawCode}" የተፖሰተ ውጤት አልተገኘም። እባክዎ ኮዱን ያረጋግጡ ወይም ዳይሬክተሩ ውጤቱን እስኪፖስት ይጠብቁ።`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const pubData = pubSnap.data();
+        const registeredPhoneNorm = normalizePhoneDigits(pubData.parentPhoneNorm);
+
+        if (!registeredPhoneNorm || registeredPhoneNorm !== normInputPhone) {
+          errBox.textContent = '⚠️ ያስገቡት የወላጅ ስልክ ቁጥር ከዚህ BH ኮድ ጋር አልተመዘገበም። እባክዎ በትምህርት ቤቱ የተመዘገበውን ስልክ ቁጥር ያስገቡ።';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        verifiedParentStudent = {
+          secKey: pubData.secKey,
+          code: pubData.code,
+          data: pubData
+        };
+
+        const sec = appState.sections[pubData.secKey];
+        if (sec) {
+          sec.teacherName = pubData.teacherName || sec.teacherName;
+          sec.teacherPhotoUrl = pubData.teacherPhotoUrl || sec.teacherPhotoUrl;
+          const idx = sec.records.findIndex((r) => r.code === pubData.code);
+          if (idx !== -1) {
+            sec.records[idx] = { ...sec.records[idx], ...pubData, published: true };
+          }
+        }
+
+        syncParentPortalUI();
+        renderPage2SearchResults();
+        showToast(`✅ እንኳን ደህና መጡ! የ${pubData.name} መረጃ ተከፍቷል።`, 'success');
+      } catch (err) {
+        console.error('Parent verification error:', err);
+        errBox.textContent = `⚠️ ማረጋገጥ አልተቻለም፡ ${err.message}`;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function logoutParentSession() {
+      verifiedParentStudent = null;
+      document.getElementById('parentBhCodeInput').value = '';
+      document.getElementById('parentVerifyPhoneInput').value = '';
+      syncParentPortalUI();
+      showToast('🚪 ከወላጅ ፖርታል ወጥተዋል።', 'info');
+    }
+
+    function syncParentPortalUI() {
+      const loginCard = document.getElementById('parentLoginCard');
+      const verifiedBar = document.getElementById('parentVerifiedBar');
+      const directorBar = document.getElementById('directorPage2FilterBar');
+      const resultsWrapper = document.getElementById('page2ResultsWrapper');
+      const codeLabel = document.getElementById('verifiedParentStudentCode');
+
+      if (isDirectorUnlocked) {
+        loginCard.classList.add('hidden');
+        verifiedBar.classList.add('hidden');
+        directorBar.classList.remove('hidden');
+        resultsWrapper.classList.remove('hidden');
+        return;
+      }
+
+      directorBar.classList.add('hidden');
+
+      if (verifiedParentStudent) {
+        loginCard.classList.add('hidden');
+        verifiedBar.classList.remove('hidden');
+        resultsWrapper.classList.remove('hidden');
+        if (codeLabel) codeLabel.textContent = verifiedParentStudent.code;
+      } else {
+        loginCard.classList.remove('hidden');
+        verifiedBar.classList.add('hidden');
+        resultsWrapper.classList.add('hidden');
+      }
+    }
+
+    function clearPage2Search() {
+      document.getElementById('p2SearchInput').value = '';
+      document.getElementById('p2ClearSearchBtn').classList.add('hidden');
+      renderPage2SearchResults();
+    }
+
+    function renderPage2SearchResults() {
+      syncParentPortalUI();
+      const heading = document.getElementById('p2ResultsHeading');
+      const badge = document.getElementById('p2ResultsBadge');
+      const container = document.getElementById('page2StudentCardsContainer');
+
+      let results = [];
+
+      if (isDirectorUnlocked) {
+        const rawQuery = document.getElementById('p2SearchInput')?.value || '';
+        const query = rawQuery.trim().toLowerCase();
+        const secFilter = document.getElementById('p2SectionFilter')?.value || 'ALL';
+        const clearBtn = document.getElementById('p2ClearSearchBtn');
+
+        if (query) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+
+        SECTION_ORDER.forEach((secKey) => {
+          if (secFilter !== 'ALL' && secFilter !== secKey) return;
+          const secState = appState.sections[secKey];
+          secState.records.forEach((rec, idx) => {
+            if (!query || rec.name.toLowerCase().includes(query) || rec.code.toLowerCase().includes(query)) {
+              results.push({ secKey, idx, rec, secState });
+            }
+          });
+        });
+
+        heading.textContent = 'የተማሪዎች ዝርዝር፣ BH ኮድ፣ ፎቶ እና Mark Book ውጤት (ዳይሬክተር)';
+        badge.textContent = `${results.length} ተማሪዎች`;
+      } else if (verifiedParentStudent) {
+        const { secKey, code } = verifiedParentStudent;
+        const secState = appState.sections[secKey];
+        const idx = secState.records.findIndex((r) => r.code === code);
+        if (idx !== -1 && secState.records[idx].published) {
+          results.push({ secKey, idx, rec: secState.records[idx], secState });
+        }
+        heading.textContent = `የተማሪ ${code} ይፋዊ ፎቶ እና Mark Book ውጤት`;
+        badge.textContent = '1 የተረጋገጠ ተማሪ';
+      } else {
+        return;
+      }
+
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-slate-800">ምንም የተፖሰተ የተማሪ መረጃ አልተገኘም</p>
+          </div>
+        `;
+        return;
+      }
+
+      const visibleList = results.slice(0, 25);
+
+      container.innerHTML = visibleList.map(({ secKey, idx, rec, secState }) => {
+        const visible = isPublishedScoreVisible(rec);
+        const m = rec.metrics || computeSectionRanks(secState.records)[idx];
+        const showVal = (val) => (visible && val !== '' && val !== null && val !== undefined ? escapeHtml(val) : '');
+
+        return `
+          <div class="rounded-2xl border border-slate-300 bg-white p-4 sm:p-5 space-y-4 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                ${renderStudentPhotoFrame(rec, 'w-16 h-16 sm:w-20 sm:h-20 text-lg')}
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-950 font-mono text-xs font-bold">${escapeHtml(rec.code)}</span>
+                    <button
+                      type="button"
+                      onclick="copyStudentCode('${escapeAttr(rec.code)}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition"
+                    >
+                      📋 ኮድ ቅዳ
+                    </button>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold">ክፍል: ${escapeHtml(secKey)}</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">ጾታ: ${formatAmharicSex(rec.sex)}</span>
+                    ${rec.age ? `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">እድሜ: ${escapeHtml(rec.age)}</span>` : ''}
+                    ${rec.subCity ? `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">ጎጥ: ${escapeHtml(rec.subCity)}</span>` : ''}
+                  </div>
+                  <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(rec.name)}</h4>
+                  <div class="flex items-center gap-2 mt-1">
+                    ${renderTeacherPhotoAvatar(secState, 'w-7 h-7 text-xs')}
+                    <p class="text-xs text-slate-500">
+                      የክ/ተጠሪ መምህር: <strong>${escapeHtml(secState.teacherName || '____________')}</strong> • 2019 ዓ.ም
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${isDirectorUnlocked
+                  ? renderStudentPhotoUploadControl(secKey, idx, rec, 'p2_photo')
+                  : `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">✓ በዳይሬክተሩ የጸደቀ</span>`
+                }
+              </div>
+            </div>
+
+            <div class="table-scroll overflow-x-auto border border-slate-900 rounded-xl bg-white">
+              <table class="min-w-[1160px] w-full border-collapse text-center text-xs tabular-nums">
+                <thead>
+                  <tr class="bg-amber-400 text-slate-950 font-bold">
+                    <th class="border border-slate-900 px-2 py-2.5 w-10">ተ/ቁ</th>
+                    <th class="border border-slate-900 px-3 py-2.5 text-left min-w-[175px]">የተማሪ ስም</th>
+                    <th class="border border-slate-900 px-2 py-2.5">ጾታ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">እድሜ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">ጎጥ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">ሴሚስተር</th>
+                    ${ROSTER_SUBJECTS.map((s) => `<th class="border border-slate-900 px-2 py-2.5">${s.label}</th>`).join('')}
+                    <th class="border border-slate-900 px-2 py-2.5">ድምር</th>
+                    <th class="border border-slate-900 px-2 py-2.5">አማካይ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">ደረጃ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">ፀባይ</th>
+                    <th class="border border-slate-900 px-2 py-2.5">የቀረ ብዛት</th>
+                    <th class="border border-slate-900 px-2.5 py-2.5">ምርመራ</th>
+                  </tr>
+                </thead>
+                <tbody class="font-semibold text-slate-900">
+                  <tr>
+                    <td rowspan="3" class="border border-slate-900 px-2 py-2 font-bold">${rec.no}</td>
+                    <td rowspan="3" class="border border-slate-900 px-3 py-2 text-left font-bold">${escapeHtml(rec.name)}</td>
+                    <td rowspan="3" class="border border-slate-900 px-2 py-2">${formatAmharicSex(rec.sex)}</td>
+                    <td rowspan="3" class="border border-slate-900 px-2 py-2">${escapeHtml(rec.age)}</td>
+                    <td rowspan="3" class="border border-slate-900 px-2 py-2">${escapeHtml(rec.subCity)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold bg-slate-50">I</td>
+                    ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5">${showVal(rec.sem1Subjects[s.key])}</td>`).join('')}
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.s1Sum)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.s1Avg)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.rank1)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.conduct || 'A')}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.absences1)}</td>
+                    <td rowspan="3" class="border border-slate-900 px-2.5 py-2 font-bold ${m.remark === 'ተዛውሯል!' ? 'text-emerald-800 bg-emerald-50/70' : ''}">${visible ? escapeHtml(m.remark) : ''}</td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold bg-slate-50">II</td>
+                    ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5">${showVal(rec.sem2Subjects[s.key])}</td>`).join('')}
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.s2Sum)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.s2Avg)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 font-bold">${showVal(m.rank2)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.conduct || 'A')}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.absences2)}</td>
+                  </tr>
+                  <tr class="bg-amber-50/50 font-bold">
+                    <td class="border border-slate-900 px-2 py-1.5 italic">Ave</td>
+                    ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5">${showVal(m.aveSubjects[s.key])}</td>`).join('')}
+                    <td class="border border-slate-900 px-2 py-1.5">${showVal(m.aveSum)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 text-blue-950">${showVal(m.aveAvg)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5 text-blue-950">${showVal(m.rankAve)}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.conduct || 'A')}</td>
+                    <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(m.absTotal)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. ROSTER CALCULATIONS, PAGE NAVIGATION & THREE.JS 3D SCENE
+    // =========================================================================
+    function parseScoreOrNull(val) {
+      if (val === '' || val === null || val === undefined) return null;
+      const num = Number(val);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function formatAmharicSex(sex) {
+      return sex === 'F' ? 'ሴ' : 'ወ';
+    }
+
+    function calcStudentRosterMetrics(rec) {
+      const s1Map = rec.sem1Subjects || {};
+      const s2Map = rec.sem2Subjects || {};
+
+      let s1Sum = 0, s1Count = 0, s1Below50 = 0;
+      let s2Sum = 0, s2Count = 0, s2Below50 = 0;
+      const aveSubjects = {};
+      let aveSum = 0, aveCount = 0, aveBelow50 = 0;
+
+      ROSTER_SUBJECTS.forEach(({ key }) => {
+        const v1 = parseScoreOrNull(s1Map[key]);
+        const v2 = parseScoreOrNull(s2Map[key]);
+
+        if (v1 !== null) {
+          s1Sum += v1;
+          s1Count++;
+          if (v1 < 50) s1Below50++;
+        }
+        if (v2 !== null) {
+          s2Sum += v2;
+          s2Count++;
+          if (v2 < 50) s2Below50++;
+        }
+
+        if (v1 !== null && v2 !== null) {
+          const avgSub = Number(((v1 + v2) / 2).toFixed(1));
+          aveSubjects[key] = avgSub;
+          aveSum += avgSub;
+          aveCount++;
+          if (avgSub < 50) aveBelow50++;
+        } else if (v1 !== null) {
+          aveSubjects[key] = v1;
+          aveSum += v1;
+          aveCount++;
+          if (v1 < 50) aveBelow50++;
+        } else if (v2 !== null) {
+          aveSubjects[key] = v2;
+          aveSum += v2;
+          aveCount++;
+          if (v2 < 50) aveBelow50++;
+        } else {
+          aveSubjects[key] = '';
+        }
+      });
+
+      const s1Avg = s1Count > 0 ? Number((s1Sum / ROSTER_SUBJECTS.length).toFixed(1)) : null;
+      const s2Avg = s2Count > 0 ? Number((s2Sum / ROSTER_SUBJECTS.length).toFixed(1)) : null;
+      const aveAvg = aveCount > 0 ? Number((aveSum / ROSTER_SUBJECTS.length).toFixed(1)) : null;
+
+      const abs1 = parseScoreOrNull(rec.absences1) || 0;
+      const abs2 = parseScoreOrNull(rec.absences2) || 0;
+      const absTotal = (rec.absences1 !== '' || rec.absences2 !== '') ? (abs1 + abs2) : '';
+
+      let remark = '';
+      if (aveAvg !== null) {
+        remark = (aveAvg >= 50 && aveBelow50 === 0) ? 'ተዛውሯል!' : 'አልተዛወረም';
+      }
+
+      return {
+        s1Count,
+        s1Sum: s1Count > 0 ? Number(s1Sum.toFixed(1)) : '',
+        s1Avg,
+        s1Below50: s1Count > 0 ? s1Below50 : '',
+        s2Count,
+        s2Sum: s2Count > 0 ? Number(s2Sum.toFixed(1)) : '',
+        s2Avg,
+        s2Below50: s2Count > 0 ? s2Below50 : '',
+        aveSubjects,
+        aveCount,
+        aveSum: aveCount > 0 ? Number(aveSum.toFixed(1)) : '',
+        aveAvg,
+        aveBelow50: aveCount > 0 ? aveBelow50 : '',
+        absTotal,
+        remark
+      };
+    }
+
+    function computeSectionRanks(records) {
+      const mList = records.map((r) => calcStudentRosterMetrics(r));
+
+      function rankValues(vals) {
+        const valid = vals
+          .map((v, i) => ({ v, i }))
+          .filter((x) => x.v !== null && x.v !== undefined && x.v !== '');
+        valid.sort((a, b) => b.v - a.v);
+        const ranks = new Array(vals.length).fill('');
+        valid.forEach((item, pos) => {
+          if (pos > 0 && item.v === valid[pos - 1].v) {
+            ranks[item.i] = ranks[valid[pos - 1].i];
+          } else {
+            ranks[item.i] = pos + 1;
+          }
+        });
+        return ranks;
+      }
+
+      const r1 = rankValues(mList.map((m) => m.s1Avg));
+      const r2 = rankValues(mList.map((m) => m.s2Avg));
+      const rAve = rankValues(mList.map((m) => m.aveAvg));
+
+      return mList.map((m, idx) => ({
+        ...m,
+        rank1: r1[idx],
+        rank2: r2[idx],
+        rankAve: rAve[idx]
+      }));
+    }
+
+    function hasAnyScore(rec) {
+      const m = calcStudentRosterMetrics(rec);
+      return m.s1Count > 0 || m.s2Count > 0;
+    }
+
+    function isPublishedScoreVisible(rec) {
+      return Boolean(rec.published) && hasAnyScore(rec);
+    }
+
+    function goToPage(pageNumber) {
+      const clamped = Math.min(TOTAL_PAGES, Math.max(1, Number(pageNumber) || 1));
+      currentPage = clamped;
+
+      for (let p = 1; p <= TOTAL_PAGES; p++) {
+        const el = document.getElementById(`page${p}Section`);
+        if (el) {
+          if (p === currentPage) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      }
+
+      const pct = Math.round((currentPage / TOTAL_PAGES) * 100);
+      document.getElementById('stepProgressBarFill').style.width = `${pct}%`;
+      document.getElementById('headerPageIndicator').textContent = `${currentPage} / ${TOTAL_PAGES}`;
+      document.getElementById('headerPrevBtn').disabled = currentPage <= 1;
+      document.getElementById('headerNextBtn').disabled = currentPage >= TOTAL_PAGES;
+
+      document.querySelectorAll('.step-jump-btn').forEach((btn) => {
+        const step = Number(btn.dataset.stepBtn);
+        if (step === currentPage) {
+          btn.className = 'step-jump-btn px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition bg-blue-700 text-white shadow-xs';
+        } else {
+          btn.className = 'step-jump-btn px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+
+      if (currentPage === 1) {
+        renderPage1SectionStats();
+        initHero3DScene();
+      } else if (currentPage === 2) {
+        renderPage2SearchResults();
+      } else if (currentPage === 3) {
+        renderSectionSelectorCards();
+        syncDirectorPinUI();
+        syncSectionMetaInputs();
+        renderSectionRosterTable();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextPage() {
+      if (currentPage < TOTAL_PAGES) goToPage(currentPage + 1);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    let hero3dInitialized = false;
+    function initHero3DScene() {
+      const canvas = document.getElementById('hero3dCanvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const width = canvas.parentElement.clientWidth || 360;
+      const height = canvas.parentElement.clientHeight || 220;
+
+      if (hero3dInitialized) {
+        canvas.width = width;
+        canvas.height = height;
+        return;
+      }
+
+      try {
+        hero3dInitialized = true;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camera.position.set(0, 0.4, 5.2);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const dirLight = new THREE.DirectionalLight(0xfbbf24, 1.1);
+        dirLight.position.set(3, 4, 5);
+        scene.add(dirLight);
+
+        const rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        const globeMesh = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.15, 2),
+          new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3, wireframe: true })
+        );
+        rootGroup.add(globeMesh);
+
+        rootGroup.add(new THREE.Mesh(
+          new THREE.SphereGeometry(0.92, 24, 24),
+          new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45 })
+        ));
+
+        const ringMesh = new THREE.Mesh(
+          new THREE.TorusGeometry(1.65, 0.04, 12, 48),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.6 })
+        );
+        ringMesh.rotation.x = Math.PI / 3;
+        rootGroup.add(ringMesh);
+
+        let isDragging = false, prevX = 0, prevY = 0;
+        canvas.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          rootGroup.rotation.y += (e.clientX - prevX) * 0.012;
+          rootGroup.rotation.x += (e.clientY - prevY) * 0.012;
+          prevX = e.clientX; prevY = e.clientY;
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          if (!isDragging) rootGroup.rotation.y += 0.006;
+          globeMesh.rotation.y -= 0.008;
+          ringMesh.rotation.z += 0.005;
+          renderer.render(scene, camera);
+        }
+        animate3D();
+      } catch (err) {
+        console.warn('3D scene fallback:', err);
+      }
+    }
+
+    function renderPage1SectionStats() {
+      let grandTotal = 0;
+      const grid = document.getElementById('page1SectionsQuickStats');
+      if (!grid) return;
+
+      grid.innerHTML = SECTION_ORDER.map((secKey) => {
+        const count = appState.sections[secKey].records.length;
+        grandTotal += count;
+        const prefix = SECTION_CODE_PREFIX[secKey];
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-900">Grade ${secKey}</span>
+              <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-900 font-mono text-[11px] font-bold">${prefix}</span>
+            </div>
+            <p class="text-xl font-extrabold text-blue-700 tabular-nums">${count} <span class="text-xs font-medium text-slate-500">ተማሪዎች</span></p>
+          </div>
+        `;
+      }).join('');
+
+      const totalEl = document.getElementById('p1TotalStudents');
+      if (totalEl) totalEl.textContent = String(grandTotal);
+    }
+
+    function renderSectionSelectorCards() {
+      const grid = document.getElementById('sectionCardsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = SECTION_ORDER.map((secKey) => {
+        const recs = appState.sections[secKey].records;
+        const pubCount = recs.filter((r) => isPublishedScoreVisible(r)).length;
+        const isSelected = activeSection === secKey;
+
+        return `
+          <button
+            type="button"
+            onclick="selectActiveSection('${secKey}')"
+            class="text-left rounded-2xl p-3.5 border transition ${
+              isSelected
+                ? 'bg-blue-700 text-white border-blue-700 shadow-md'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-900 border-slate-200'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm">Grade ${secKey}</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md ${
+                isSelected ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-900 font-bold'
+              }">${SECTION_CODE_PREFIX[secKey]}</span>
+            </div>
+            <p class="text-xs mt-1.5 tabular-nums ${isSelected ? 'text-blue-100' : 'text-slate-500'}">
+              ${recs.length} ተማሪዎች • ${pubCount} ተፖስቷል
+            </p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectActiveSection(secKey) {
+      activeSection = secKey;
+      renderSectionSelectorCards();
+      syncDirectorPinUI();
+      syncSectionMetaInputs();
+      renderSectionRosterTable();
+    }
+
+    function syncSectionMetaInputs() {
+      const secState = appState.sections[activeSection];
+      const rosterMeta = RAW_ROSTERS[activeSection];
+
+      const teacherInput = document.getElementById('sectionTeacherInput');
+      const subjectInput = document.getElementById('sectionSubjectInput');
+      if (teacherInput) {
+        teacherInput.value = secState.teacherName || '';
+        teacherInput.disabled = !isDirectorUnlocked;
+      }
+      if (subjectInput) {
+        subjectInput.value = secState.subject || '';
+        subjectInput.disabled = !isDirectorUnlocked;
+      }
+
+      const controlSlot = document.getElementById('teacherPhotoControlSlot');
+      if (controlSlot) {
+        if (!isDirectorUnlocked) {
+          controlSlot.innerHTML = `<span class="text-xs text-slate-400 font-bold">🔒 ፒን ያስፈልጋል</span>`;
+        } else {
+          controlSlot.innerHTML = `
+            <label
+              for="teacherGalleryInput"
+              class="cursor-pointer px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-xs inline-flex items-center gap-1 transition"
+            >
+              <span>📷 የመምህር ፎቶ</span>
+            </label>
+            <input
+              id="teacherGalleryInput"
+              type="file"
+              accept="image/*"
+              class="sr-only"
+              onchange="onTeacherGalleryFileChange(this)"
+            />
+            ${secState.teacherPhotoUrl ? `
+              <button
+                type="button"
+                onclick="clearTeacherPhoto()"
+                title="የመምህር ፎቶ አጥፋ"
+                class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"
+              >
+                🗑️
+              </button>
+            ` : ''}
+          `;
+        }
+      }
+
+      const hPhotoSlot = document.getElementById('rosterHeaderTeacherPhotoSlot');
+      if (hPhotoSlot) {
+        hPhotoSlot.innerHTML = renderTeacherPhotoAvatar(secState, 'w-12 h-12 text-base');
+      }
+
+      const hTeacher = document.getElementById('rosterHeaderTeacher');
+      const hGrade = document.getElementById('rosterHeaderGrade');
+      if (hTeacher) hTeacher.textContent = secState.teacherName || '____________';
+      if (hGrade) hGrade.textContent = rosterMeta.gradeLabel;
+    }
+
+    function switchRosterSubView(viewName) {
+      activeRosterSubView = viewName;
+      const views = ['roster', 'registration', 'analysis', 'transfer'];
+      views.forEach((v) => {
+        const btn = document.getElementById(`subViewBtn_${v}`);
+        if (!btn) return;
+        if (v === viewName) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 border-2 border-slate-900 shadow-xs transition';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition';
+        }
+      });
+      renderSectionRosterTable();
+    }
+
+    function setAnalysisScope(scope) {
+      analysisScope = scope;
+      renderSectionRosterTable();
+    }
+
+    async function updateSectionField(field, value) {
+      if (!isDirectorUnlocked) return;
+      appState.sections[activeSection][field] = value;
+      syncSectionMetaInputs();
+      await saveSectionToCloud(activeSection, false);
+    }
+
+    function renderSectionRosterTable() {
+      if (!isDirectorUnlocked) return;
+      const secState = appState.sections[activeSection];
+      const filterText = (document.getElementById('sectionStudentFilterInput')?.value || '').trim().toLowerCase();
+      const wrapper = document.getElementById('sectionRosterTableWrapper');
+      if (!wrapper) return;
+
+      const allMetricsWithRanks = computeSectionRanks(secState.records);
+
+      const filteredRows = secState.records
+        .map((rec, idx) => ({ rec, idx, m: allMetricsWithRanks[idx] }))
+        .filter(({ rec }) =>
+          rec.name.toLowerCase().includes(filterText) ||
+          rec.code.toLowerCase().includes(filterText)
+        );
+
+      if (activeRosterSubView === 'registration') {
+        wrapper.innerHTML = `
+          <div class="bg-lime-300 border-b-2 border-slate-900 py-3 px-4 text-center">
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-950">የተማሪዎች ምዝገባ ሙሉ መረጃ — ክፍል ${escapeHtml(activeSection)} (2019 ዓ.ም)</h4>
+          </div>
+          <table class="min-w-[820px] w-full border-collapse text-xs tabular-nums">
+            <thead>
+              <tr class="bg-sky-300 text-slate-950 font-bold text-center">
+                <th class="border border-slate-900 px-2.5 py-3 w-14">ተ/ቁጥር</th>
+                <th class="border border-slate-900 px-3 py-3 text-left min-w-[220px]">የተማሪ ስም</th>
+                <th class="border border-slate-900 px-2.5 py-3">ጾታ</th>
+                <th class="border border-slate-900 px-2.5 py-3">እድሜ</th>
+                <th class="border border-slate-900 px-3 py-3">ጎጥ</th>
+                <th class="border border-slate-900 px-3 py-3">የወላጅ ስልክ ቁጥር</th>
+                <th class="border border-slate-900 px-3 py-3 no-print">ማስተካከያ</th>
+              </tr>
+            </thead>
+            <tbody class="font-semibold text-slate-900">
+              ${filteredRows.map(({ rec, idx }) => `
+                <tr class="hover:bg-sky-50/50 transition">
+                  <td class="border border-slate-900 px-2.5 py-2 text-center font-bold">${rec.no}</td>
+                  <td class="border border-slate-900 px-3 py-2 font-bold">
+                    <div class="flex items-center gap-2">
+                      ${renderStudentPhotoFrame(rec, 'w-8 h-8 text-xs')}
+                      <div>
+                        <div>${escapeHtml(rec.name)}</div>
+                        <div class="text-[10px] font-mono text-blue-800">${escapeHtml(rec.code)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="border border-slate-900 px-2.5 py-2 text-center">${formatAmharicSex(rec.sex)}</td>
+                  <td class="border border-slate-900 px-2.5 py-2 text-center">${escapeHtml(rec.age)}</td>
+                  <td class="border border-slate-900 px-3 py-2 text-center">${escapeHtml(rec.subCity)}</td>
+                  <td class="border border-slate-900 px-3 py-2 text-center font-mono">${escapeHtml(rec.parentPhone)}</td>
+                  <td class="border border-slate-900 px-3 py-2 text-center no-print">
+                    <button
+                      type="button"
+                      onclick="openScoreEditorModal('${activeSection}', ${idx})"
+                      class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold transition"
+                    >
+                      ✏️ መረጃ/ውጤት ሙላ
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      if (activeRosterSubView === 'analysis') {
+        wrapper.innerHTML = renderPerformanceAnalysisTables();
+        return;
+      }
+
+      if (activeRosterSubView === 'transfer') {
+        wrapper.innerHTML = renderTransferSheetTable(secState, filteredRows);
+        return;
+      }
+
+      wrapper.innerHTML = `
+        <table class="min-w-[1400px] w-full border-collapse text-xs tabular-nums">
+          <thead>
+            <tr class="bg-amber-400 text-slate-950 font-bold text-center">
+              <th class="border border-slate-900 px-2 py-3 w-12">ተ/ቁጥር</th>
+              <th class="border border-slate-900 px-3 py-3 text-left min-w-[215px]">የተማሪ ስም</th>
+              <th class="border border-slate-900 px-2 py-3">ጾታ</th>
+              <th class="border border-slate-900 px-2 py-3">እድሜ</th>
+              <th class="border border-slate-900 px-2.5 py-3">ጎጥ</th>
+              <th class="border border-slate-900 px-2 py-3">ሴሚስተር</th>
+              ${ROSTER_SUBJECTS.map((s) => `<th class="border border-slate-900 px-2 py-3">${s.label}</th>`).join('')}
+              <th class="border border-slate-900 px-2 py-3">ድምር</th>
+              <th class="border border-slate-900 px-2 py-3">አማካይ</th>
+              <th class="border border-slate-900 px-2 py-3">ደረጃ</th>
+              <th class="border border-slate-900 px-2 py-3">የተፈተኑ ት/ቶች</th>
+              <th class="border border-slate-900 px-2 py-3">ፀባይ</th>
+              <th class="border border-slate-900 px-2 py-3">የቀረ ብዛት</th>
+              <th class="border border-slate-900 px-2.5 py-3">ምርመራ</th>
+              <th class="border border-slate-900 px-2.5 py-3">የወላጅ ስልክ ቁጥር</th>
+              <th class="border border-slate-900 px-2.5 py-3 no-print">ፎቶ / ውጤት</th>
+            </tr>
+          </thead>
+          <tbody class="font-semibold text-slate-900">
+            ${filteredRows.map(({ rec, idx, m }) => {
+              const pub = isPublishedScoreVisible(rec);
+
+              return `
+                <tr class="bg-white hover:bg-slate-50/70">
+                  <td rowspan="3" class="border border-slate-900 px-2 py-2 text-center font-bold align-middle">${rec.no}</td>
+                  <td rowspan="3" class="border border-slate-900 px-2.5 py-2 align-middle">
+                    <div class="flex items-center gap-2">
+                      ${renderStudentPhotoFrame(rec, 'w-9 h-9 text-xs')}
+                      <div>
+                        <div class="font-bold text-slate-950">${escapeHtml(rec.name)}</div>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                          <span class="font-mono text-[10px] font-bold text-blue-800">${escapeHtml(rec.code)}</span>
+                          ${pub
+                            ? `<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">ተፖስቷል</span>`
+                            : `<span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-500 text-[9px]">ረቂቅ</span>`
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td rowspan="3" class="border border-slate-900 px-2 py-2 text-center align-middle">${formatAmharicSex(rec.sex)}</td>
+                  <td rowspan="3" class="border border-slate-900 px-2 py-2 text-center align-middle">${escapeHtml(rec.age)}</td>
+                  <td rowspan="3" class="border border-slate-900 px-2 py-2 text-center align-middle">${escapeHtml(rec.subCity)}</td>
+
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold bg-slate-50">I</td>
+                  ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5 text-center">${escapeHtml(rec.sem1Subjects[s.key])}</td>`).join('')}
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${escapeHtml(m.s1Sum)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${m.s1Avg !== null ? m.s1Avg : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${escapeHtml(m.rank1)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${m.s1Count > 0 ? m.s1Count : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(rec.conduct || 'A')}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(rec.absences1)}</td>
+
+                  <td rowspan="3" class="border border-slate-900 px-2.5 py-2 text-center align-middle font-bold ${m.remark === 'ተዛውሯል!' ? 'text-emerald-800 bg-emerald-50/70' : 'text-slate-700'}">
+                    ${escapeHtml(m.remark)}
+                  </td>
+                  <td rowspan="3" class="border border-slate-900 px-2.5 py-2 text-center align-middle font-mono text-[11px]">
+                    ${escapeHtml(rec.parentPhone)}
+                  </td>
+                  <td rowspan="3" class="border border-slate-900 px-2.5 py-2 text-center align-middle no-print space-y-1.5">
+                    <div>
+                      ${renderStudentPhotoUploadControl(activeSection, idx, rec, 'p3_photo')}
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        onclick="openScoreEditorModal('${activeSection}', ${idx})"
+                        class="w-full px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold transition"
+                      >
+                        ✏️ ውጤት እና መረጃ አስገባ
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="bg-white hover:bg-slate-50/70">
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold bg-slate-50">II</td>
+                  ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5 text-center">${escapeHtml(rec.sem2Subjects[s.key])}</td>`).join('')}
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${escapeHtml(m.s2Sum)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${m.s2Avg !== null ? m.s2Avg : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center font-bold">${escapeHtml(m.rank2)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${m.s2Count > 0 ? m.s2Count : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(rec.conduct || 'A')}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(rec.absences2)}</td>
+                </tr>
+
+                <tr class="bg-amber-50/60 font-bold">
+                  <td class="border border-slate-900 px-2 py-1.5 text-center italic">Ave</td>
+                  ${ROSTER_SUBJECTS.map((s) => `<td class="border border-slate-900 px-1.5 py-1.5 text-center">${escapeHtml(m.aveSubjects[s.key])}</td>`).join('')}
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(m.aveSum)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center text-blue-950">${m.aveAvg !== null ? m.aveAvg : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center text-blue-950">${escapeHtml(m.rankAve)}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${m.aveCount > 0 ? m.aveCount : ''}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(rec.conduct || 'A')}</td>
+                  <td class="border border-slate-900 px-2 py-1.5 text-center">${escapeHtml(m.absTotal)}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPerformanceAnalysisTables() {
+      const targetSections = analysisScope === '9-A-ONLY'
+        ? ['9-A']
+        : analysisScope === 'ACTIVE-ONLY'
+          ? [activeSection]
+          : SECTION_ORDER;
+
+      const scopeTitle = analysisScope === '9-A-ONLY'
+        ? 'የ9A የተማሪዎች ትንተና በየ ት/ት ዓይነቱ ለብቻ ለብቻ (9A ብቻ)'
+        : analysisScope === 'ACTIVE-ONLY'
+          ? `የ${activeSection} ክፍል የተማሪዎች ትንተና በየ ት/ት ዓይነቱ`
+          : 'የሁሉም ክፍሎች (9A, 9B, 10A, 10B, 11A Natural) ትንተና በየ ት/ት ዓይነቱ ለብቻ ለብቻ';
+
+      const pct = (num, den) => (den > 0 ? ((num / den) * 100).toFixed(1) : '0.0');
+
+      const subjectBlocksHtml = ROSTER_SUBJECTS.map((sub) => {
+        const secRowsHtml = targetSections.map((secKey) => {
+          const sRecs = appState.sections[secKey].records;
+          const sMetrics = computeSectionRanks(sRecs);
+
+          const regM = sRecs.filter((r) => r.sex === 'M').length;
+          const regF = sRecs.filter((r) => r.sex === 'F').length;
+          const regTot = sRecs.length;
+
+          let satM = 0, satF = 0, b50M = 0, b50F = 0, g50M = 0, g50F = 0;
+          let b50_74M = 0, b50_74F = 0, b75_84M = 0, b75_84F = 0, g85M = 0, g85F = 0;
+
+          sRecs.forEach((rec, idx) => {
+            const v1 = parseScoreOrNull(rec.sem1Subjects[sub.key]);
+            const v2 = parseScoreOrNull(rec.sem2Subjects[sub.key]);
+            const aveSub = parseScoreOrNull(sMetrics[idx].aveSubjects[sub.key]);
+            const val = aveSub !== null ? aveSub : (v2 !== null ? v2 : v1);
+            if (val === null) return;
+
+            const isM = rec.sex === 'M';
+            if (isM) satM++; else satF++;
+
+            if (val < 50) {
+              if (isM) b50M++; else b50F++;
+            } else {
+              if (isM) g50M++; else g50F++;
+              if (val >= 50 && val < 75) { if (isM) b50_74M++; else b50_74F++; }
+              else if (val >= 75 && val < 85) { if (isM) b75_84M++; else b75_84F++; }
+              else if (val >= 85) { if (isM) g85M++; else g85F++; }
+            }
+          });
+
+          const satTot = satM + satF;
+          const b50T = b50M + b50F, g50T = g50M + g50F;
+          const b50_74T = b50_74M + b50_74F, b75_84T = b75_84M + b75_84F, g85T = g85M + g85F;
+          const secLabel = secKey === '11-A' && analysisScope === 'ALL-SECTIONS' ? '11A Natural' : secKey;
+          const remarkText = satTot === 0 ? '' : (g50T >= b50T ? 'ጥሩ አፈጻጸም' : 'ድጋፍ ያስፈልጋል');
+
+          return `
+            <tr class="bg-white hover:bg-slate-50">
+              <td class="border border-slate-900 px-2 py-1.5 font-bold bg-slate-50">${escapeHtml(secLabel)}</td>
+              <td class="border border-slate-900 px-2.5 py-1.5 text-left font-bold">${sub.label}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${regM}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${regF}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${regTot}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-sky-100">${satM}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-sky-100">${satF}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-sky-100 font-bold">${satTot}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b50M}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b50F}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${b50T}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-lime-200/70 font-bold">${pct(b50T, satTot)}%</td>
+              <td class="border border-slate-900 px-1 py-1.5">${g50M}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${g50F}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${g50T}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-lime-200/70 font-bold">${pct(g50T, satTot)}%</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b50_74M}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b50_74F}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${b50_74T}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-amber-100/80 font-bold">${pct(b50_74T, satTot)}%</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b75_84M}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${b75_84F}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${b75_84T}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-amber-100/80 font-bold">${pct(b75_84T, satTot)}%</td>
+              <td class="border border-slate-900 px-1 py-1.5">${g85M}</td>
+              <td class="border border-slate-900 px-1 py-1.5">${g85F}</td>
+              <td class="border border-slate-900 px-1 py-1.5 font-bold">${g85T}</td>
+              <td class="border border-slate-900 px-1 py-1.5 bg-emerald-100 font-bold">${pct(g85T, satTot)}%</td>
+              <td class="border border-slate-900 px-2 py-1.5 font-bold">${escapeHtml(remarkText)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="mb-5 border-2 border-slate-900 rounded-xl overflow-hidden bg-white">
+            <div class="bg-amber-300 border-b border-slate-900 px-3 py-1.5 font-extrabold text-xs sm:text-sm text-slate-950 flex items-center justify-between">
+              <span>${sub.label} — ትንተና</span>
+              <span class="text-xs font-bold">${escapeHtml(scopeTitle)}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-[1440px] w-full border-collapse text-center text-[11px] tabular-nums font-semibold text-slate-900">
+                <thead>
+                  <tr class="bg-slate-100 font-bold">
+                    <th rowspan="2" class="border border-slate-900 px-2 py-1.5">ክፍል</th>
+                    <th rowspan="2" class="border border-slate-900 px-2.5 py-1.5 text-left">የትምህርት ዓይነት</th>
+                    <th colspan="3" class="border border-slate-900 py-1">የተመዘገቡ</th>
+                    <th colspan="3" class="border border-slate-900 py-1 bg-sky-100">የተፈተኑ</th>
+                    <th colspan="4" class="border border-slate-900 py-1">ከ50% በታች</th>
+                    <th colspan="4" class="border border-slate-900 py-1">ከ50% በላይ</th>
+                    <th colspan="4" class="border border-slate-900 py-1">ከ50–74%</th>
+                    <th colspan="4" class="border border-slate-900 py-1">ከ75–84%</th>
+                    <th colspan="4" class="border border-slate-900 py-1">85% እና በላይ</th>
+                    <th rowspan="2" class="border border-slate-900 px-2 py-1.5">ምርመራ</th>
+                  </tr>
+                  <tr class="bg-slate-50 text-[10px] font-bold">
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th>
+                    <th class="border border-slate-900 px-1 py-1 bg-sky-100">ወ</th><th class="border border-slate-900 px-1 py-1 bg-sky-100">ሴ</th><th class="border border-slate-900 px-1 py-1 bg-sky-100">ድ</th>
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th><th class="border border-slate-900 px-1 py-1 bg-lime-200/70">%</th>
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th><th class="border border-slate-900 px-1 py-1 bg-lime-200/70">%</th>
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th><th class="border border-slate-900 px-1 py-1 bg-amber-100/80">%</th>
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th><th class="border border-slate-900 px-1 py-1 bg-amber-100/80">%</th>
+                    <th class="border border-slate-900 px-1 py-1">ወ</th><th class="border border-slate-900 px-1 py-1">ሴ</th><th class="border border-slate-900 px-1 py-1">ድ</th><th class="border border-slate-900 px-1 py-1 bg-emerald-100">%</th>
+                  </tr>
+                </thead>
+                <tbody>${secRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="p-3 sm:p-4 space-y-4 bg-slate-50">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200 no-print">
+            <span class="text-xs font-bold text-slate-800">${escapeHtml(scopeTitle)}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setAnalysisScope('9-A-ONLY')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${analysisScope === '9-A-ONLY' ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'}">🎯 9A ብቻ ለብቻ</button>
+              <button type="button" onclick="setAnalysisScope('ACTIVE-ONLY')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${analysisScope === 'ACTIVE-ONLY' ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700'}">📌 የተመረጠው ክፍል (${activeSection})</button>
+              <button type="button" onclick="setAnalysisScope('ALL-SECTIONS')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${analysisScope === 'ALL-SECTIONS' ? 'bg-amber-400 text-slate-950 border border-slate-900' : 'bg-slate-100 text-slate-700'}">🏫 ሁሉም ክፍሎች በየ ት/ት ዓይነቱ</button>
+            </div>
+          </div>
+          ${subjectBlocksHtml}
+        </div>
+      `;
+    }
+
+    function renderTransferSheetTable(secState, filteredRows) {
+      const [gradePart, secPart] = activeSection.split('-');
+      return `
+        <div class="bg-white p-4 space-y-3">
+          <div class="text-center font-extrabold text-base text-slate-950 underline">Transfer Sheet</div>
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-slate-900 border-b border-slate-300 pb-2.5">
+            <div>Subject: <span class="underline">${escapeHtml(secState.subject || '________________')}</span></div>
+            <div>Teacher: <span class="underline">${escapeHtml(secState.teacherName || '________________')}</span></div>
+            <div>Grade: <span class="underline">${escapeHtml(gradePart || activeSection)}</span></div>
+            <div>Section: <span class="underline">${escapeHtml(secPart || activeSection)}</span></div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-[880px] w-full border-collapse text-xs tabular-nums font-semibold text-slate-900">
+              <thead>
+                <tr class="bg-slate-100 font-bold text-center">
+                  <th rowspan="2" class="border border-slate-900 px-2 py-2 w-12">No</th>
+                  <th rowspan="2" class="border border-slate-900 px-3 py-2 text-left min-w-[210px]">Student Name</th>
+                  <th rowspan="2" class="border border-slate-900 px-2 py-2">Sex</th>
+                  <th rowspan="2" class="border border-slate-900 px-2 py-2">Age</th>
+                  <th colspan="3" class="border border-slate-900 py-1.5">1st Semester</th>
+                  <th colspan="3" class="border border-slate-900 py-1.5">2nd Semester</th>
+                  <th rowspan="2" class="border border-slate-900 px-2.5 py-2">Ave</th>
+                </tr>
+                <tr class="bg-slate-50 font-bold text-center">
+                  <th class="border border-slate-900 px-2 py-1.5">40%</th><th class="border border-slate-900 px-2 py-1.5">60%</th><th class="border border-slate-900 px-2 py-1.5">100%</th>
+                  <th class="border border-slate-900 px-2 py-1.5">40%</th><th class="border border-slate-900 px-2 py-1.5">60%</th><th class="border border-slate-900 px-2 py-1.5">100%</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredRows.map(({ rec, m }) => {
+                  const s1_40 = parseScoreOrNull(rec.transferSem1_40);
+                  const s1_60 = parseScoreOrNull(rec.transferSem1_60);
+                  const s1_100 = (s1_40 !== null || s1_60 !== null) ? Number(((s1_40 || 0) + (s1_60 || 0)).toFixed(1)) : (m.s1Avg !== null ? m.s1Avg : '');
+                  const s2_40 = parseScoreOrNull(rec.transferSem2_40);
+                  const s2_60 = parseScoreOrNull(rec.transferSem2_60);
+                  const s2_100 = (s2_40 !== null || s2_60 !== null) ? Number(((s2_40 || 0) + (s2_60 || 0)).toFixed(1)) : (m.s2Avg !== null ? m.s2Avg : '');
+                  const n1 = parseScoreOrNull(s1_100), n2 = parseScoreOrNull(s2_100);
+                  let aveVal = '';
+                  if (n1 !== null && n2 !== null) aveVal = Number(((n1 + n2) / 2).toFixed(1));
+                  else if (n1 !== null) aveVal = n1;
+                  else if (n2 !== null) aveVal = n2;
+
+                  return `
+                    <tr class="hover:bg-slate-50 text-center">
+                      <td class="border border-slate-900 px-2 py-1.5 font-bold">${rec.no}</td>
+                      <td class="border border-slate-900 px-3 py-1.5 text-left font-bold">${escapeHtml(rec.name)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.sex)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.age)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.transferSem1_40)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.transferSem1_60)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5 font-bold">${escapeHtml(s1_100)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.transferSem2_40)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5">${escapeHtml(rec.transferSem2_60)}</td>
+                      <td class="border border-slate-900 px-2 py-1.5 font-bold">${escapeHtml(s2_100)}</td>
+                      <td class="border border-slate-900 px-2.5 py-1.5 font-extrabold bg-amber-50">${escapeHtml(aveVal)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. SCORE EDITOR MODAL & CLOUD BACKUP / CSV EXPORT
+    // =========================================================================
+    function openScoreEditorModal(secKey, idx) {
+      if (!isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const rec = appState.sections[secKey].records[idx];
+      activeScoreTarget = { secKey, idx };
+
+      document.getElementById('scoreModalSubtitle').textContent = `${rec.code} • ክፍል ${secKey} • 2019 ዓ.ም`;
+      document.getElementById('scoreModalCodeBadge').textContent = rec.code;
+      document.getElementById('scoreModalSectionBadge').textContent = `ክፍል ${secKey}`;
+      document.getElementById('scoreModalStudentName').textContent = rec.name;
+
+      const pubBadge = document.getElementById('scoreModalPublishBadge');
+      if (rec.published) {
+        pubBadge.textContent = '✓ ተፖስቷል';
+        pubBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold';
+      } else {
+        pubBadge.textContent = '⏳ ረቂቅ';
+        pubBadge.className = 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold';
+      }
+
+      document.getElementById('scoreModalFieldsContainer').innerHTML = `
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-sky-200 p-4 bg-sky-50/40 space-y-3">
+            <h5 class="font-bold text-sky-950 text-sm">የተማሪ ምዝገባ ሙሉ መረጃ (የወላጅ ስልክ ቁጥር ለወላጅ መግቢያ ማረጋገጫ ያገለግላል)</h5>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">እድሜ</label>
+                <input id="ed_age" type="number" min="5" max="40" value="${escapeAttr(rec.age)}" placeholder="15" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">ጎጥ</label>
+                <input id="ed_subCity" type="text" value="${escapeAttr(rec.subCity)}" placeholder="ጎጥ..." class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">የወላጅ ስልክ ቁጥር *</label>
+                <input id="ed_parentPhone" type="text" value="${escapeAttr(rec.parentPhone)}" placeholder="09..." class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">ፀባይ</label>
+                <select id="ed_conduct" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold">
+                  <option value="A" ${rec.conduct === 'A' ? 'selected' : ''}>A</option>
+                  <option value="B" ${rec.conduct === 'B' ? 'selected' : ''}>B</option>
+                  <option value="C" ${rec.conduct === 'C' ? 'selected' : ''}>C</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">የቀረ ብዛት (I)</label>
+                <input id="ed_abs1" type="number" min="0" max="120" value="${escapeAttr(rec.absences1)}" placeholder="0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">የቀረ ብዛት (II)</label>
+                <input id="ed_abs2" type="number" min="0" max="120" value="${escapeAttr(rec.absences2)}" placeholder="0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-purple-200 p-4 bg-purple-50/40 space-y-3">
+            <h5 class="font-bold text-purple-950 text-sm">Transfer Sheet (40% | 60%)</h5>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">1st Sem (40%)</label>
+                <input id="ed_t1_40" type="number" min="0" max="40" step="0.5" value="${escapeAttr(rec.transferSem1_40)}" placeholder="0-40" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">1st Sem (60%)</label>
+                <input id="ed_t1_60" type="number" min="0" max="60" step="0.5" value="${escapeAttr(rec.transferSem1_60)}" placeholder="0-60" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">2nd Sem (40%)</label>
+                <input id="ed_t2_40" type="number" min="0" max="40" step="0.5" value="${escapeAttr(rec.transferSem2_40)}" placeholder="0-40" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">2nd Sem (60%)</label>
+                <input id="ed_t2_60" type="number" min="0" max="60" step="0.5" value="${escapeAttr(rec.transferSem2_60)}" placeholder="0-60" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-blue-200 p-4 bg-blue-50/30 space-y-3">
+              <div class="flex items-center justify-between border-b border-blue-100 pb-2">
+                <h5 class="font-bold text-blue-950 text-sm">1ኛ ሴሚስተር (I) — 13 ትምህርቶች (ከ100%)</h5>
+                <span id="liveS1Summary" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 tabular-nums"></span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                ${ROSTER_SUBJECTS.map((s) => scoreInputBox(`ed_s1_${s.key}`, s.label, rec.sem1Subjects[s.key], 100)).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-amber-200 p-4 bg-amber-50/30 space-y-3">
+              <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+                <h5 class="font-bold text-amber-950 text-sm">2ኛ ሴሚስተር (II) — 13 ትምህርቶች (ከ100%)</h5>
+                <span id="liveS2Summary" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 tabular-nums"></span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                ${ROSTER_SUBJECTS.map((s) => scoreInputBox(`ed_s2_${s.key}`, s.label, rec.sem2Subjects[s.key], 100)).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      updateModalLiveSummaries();
+      document.getElementById('scoreEditorModal').classList.remove('hidden');
+    }
+
+    function scoreInputBox(id, label, value, maxScore) {
+      return `
+        <div>
+          <label for="${id}" class="block text-[11px] font-semibold text-slate-700 mb-1">${label}</label>
+          <input
+            id="${id}"
+            type="number"
+            min="0"
+            max="${maxScore}"
+            step="0.5"
+            value="${escapeAttr(value)}"
+            placeholder="0-100"
+            oninput="updateModalLiveSummaries()"
+            class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-center font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+      `;
+    }
+
+    function updateModalLiveSummaries() {
+      const tempRec = { sem1Subjects: createBlankSubjectsMap(), sem2Subjects: createBlankSubjectsMap() };
+      ROSTER_SUBJECTS.forEach(({ key }) => {
+        tempRec.sem1Subjects[key] = document.getElementById(`ed_s1_${key}`)?.value || '';
+        tempRec.sem2Subjects[key] = document.getElementById(`ed_s2_${key}`)?.value || '';
+      });
+      const m = calcStudentRosterMetrics(tempRec);
+      const el1 = document.getElementById('liveS1Summary');
+      const el2 = document.getElementById('liveS2Summary');
+      if (el1) el1.textContent = m.s1Count > 0 ? `ድምር: ${m.s1Sum} | አማካይ: ${m.s1Avg}` : 'ገና አልተሞላም';
+      if (el2) el2.textContent = m.s2Count > 0 ? `ድምር: ${m.s2Sum} | አማካይ: ${m.s2Avg}` : 'ገና አልተሞላም';
+    }
+
+    function sanitizeScoreField(id, maxVal) {
+      const raw = document.getElementById(id)?.value ?? '';
+      if (raw === '') return '';
+      let n = Number(raw);
+      if (!Number.isFinite(n)) return '';
+      if (n < 0) n = 0;
+      if (n > maxVal) n = maxVal;
+      return String(n);
+    }
+
+    async function saveScoreEditorModal(publishNow) {
+      if (!activeScoreTarget || !isDirectorUnlocked) return;
+      const { secKey, idx } = activeScoreTarget;
+      const rec = appState.sections[secKey].records[idx];
+
+      rec.age = (document.getElementById('ed_age')?.value || '').trim();
+      rec.subCity = (document.getElementById('ed_subCity')?.value || '').trim();
+      rec.parentPhone = (document.getElementById('ed_parentPhone')?.value || '').trim();
+      rec.conduct = document.getElementById('ed_conduct')?.value || 'A';
+      rec.absences1 = (document.getElementById('ed_abs1')?.value || '').trim();
+      rec.absences2 = (document.getElementById('ed_abs2')?.value || '').trim();
+
+      rec.transferSem1_40 = sanitizeScoreField('ed_t1_40', 40);
+      rec.transferSem1_60 = sanitizeScoreField('ed_t1_60', 60);
+      rec.transferSem2_40 = sanitizeScoreField('ed_t2_40', 40);
+      rec.transferSem2_60 = sanitizeScoreField('ed_t2_60', 60);
+
+      ROSTER_SUBJECTS.forEach(({ key }) => {
+        rec.sem1Subjects[key] = sanitizeScoreField(`ed_s1_${key}`, 100);
+        rec.sem2Subjects[key] = sanitizeScoreField(`ed_s2_${key}`, 100);
+      });
+
+      const saved = await saveSectionToCloud(secKey, true);
+      if (!saved) return;
+
+      if (publishNow && (hasAnyScore(rec) || rec.photoUrl)) {
+        await publishSingleStudentToCloud(secKey, idx);
+      } else if (rec.published) {
+        await publishSingleStudentToCloud(secKey, idx);
+      }
+
+      closeScoreEditorModal();
+      renderSectionSelectorCards();
+      renderSectionRosterTable();
+
+      if (publishNow && rec.published) {
+        showToast(`📢 የ${rec.name} (${rec.code}) ውጤት በCloud ተቀምጦ ተፖስቷል።`, 'success');
+      } else {
+        showToast(`💾 የ${rec.name} (${rec.code}) መረጃ በCloud ተቀምጧል።`, 'info');
+      }
+    }
+
+    function closeScoreEditorModal() {
+      document.getElementById('scoreEditorModal').classList.add('hidden');
+      activeScoreTarget = null;
+    }
+
+    function exportFullCloudBackupJSON() {
+      if (!isDirectorUnlocked) return;
+      const backupPayload = {
+        school: 'Prime Bridge Academy',
+        academicYear: appState.academicYear,
+        exportedAt: new Date().toISOString(),
+        sections: appState.sections
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Prime_Bridge_Cloud_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('🛡️ ሙሉ የCloud ባካፕ (JSON) ወርዷል።', 'success');
+    }
+
+    function copyParentShareLink() {
+      const baseHref = window.location.href.split('#')[0];
+      const shareUrl = `${baseHref}#prime-bridge-parents`;
+      const helper = document.createElement('input');
+      helper.value = shareUrl;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 ለወላጆች የሚላክ ሊንክ ተቀድቷል።', 'success');
+      } catch (_) {
+        showToast(`ሊንክ: ${shareUrl}`, 'info');
+      }
+      document.body.removeChild(helper);
+    }
+
+    function exportActiveSectionCSV() {
+      if (!isDirectorUnlocked) {
+        showToast('🔒 በቅድሚያ የዳይሬክተር ፒን ያስገቡ።', 'error');
+        return;
+      }
+      const secState = appState.sections[activeSection];
+      const allMetrics = computeSectionRanks(secState.records);
+      const subjectHeaders = ROSTER_SUBJECTS.map((s) => s.label);
+
+      const rows = [
+        ['የትምህርት ቤት ስም: ብሪጅ ሃዲስ 2ኛ ደረጃ ት/ቤት', `ክፍል: ${activeSection}`, 'የትምህርት ዘመን: 2019 ዓ.ም'],
+        [`የክ/ተጠሪ መምህር ስም: ${secState.teacherName || ''}`],
+        [],
+        [
+          'ተ/ቁጥር', 'CODE', 'የተማሪ ስም', 'ጾታ', 'እድሜ', 'ጎጥ', 'ሴሚስተር',
+          ...subjectHeaders,
+          'ድምር', 'አማካይ', 'ደረጃ', 'ፀባይ', 'የቀረ ብዛት', 'ምርመራ', 'የወላጅ ስልክ ቁጥር'
+        ]
+      ];
+
+      secState.records.forEach((rec, idx) => {
+        const m = allMetrics[idx];
+        rows.push([
+          rec.no, rec.code, rec.name, formatAmharicSex(rec.sex), rec.age, rec.subCity, 'I',
+          ...ROSTER_SUBJECTS.map((s) => rec.sem1Subjects[s.key]),
+          m.s1Sum, m.s1Avg ?? '', m.rank1, rec.conduct, rec.absences1, m.remark, rec.parentPhone
+        ]);
+        rows.push([
+          '', '', '', '', '', '', 'II',
+          ...ROSTER_SUBJECTS.map((s) => rec.sem2Subjects[s.key]),
+          m.s2Sum, m.s2Avg ?? '', m.rank2, rec.conduct, rec.absences2, '', ''
+        ]);
+        rows.push([
+          '', '', '', '', '', '', 'Ave',
+          ...ROSTER_SUBJECTS.map((s) => m.aveSubjects[s.key]),
+          m.aveSum, m.aveAvg ?? '', m.rankAve, rec.conduct, m.absTotal, '', ''
+        ]);
+      });
+
+      const csv = rows
+        .map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Prime_Bridge_Roster_${activeSection}_2019EC.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`📥 የክፍል ${activeSection} ሮስተር CSV ወርዷል።`, 'success');
+    }
+
+    function copyStudentCode(code) {
+      const helper = document.createElement('input');
+      helper.value = code;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 ኮድ (${code}) ተቀድቷል።`, 'info');
+      } catch (_) {
+        showToast(`ኮድ: ${code}`, 'info');
+      }
+      document.body.removeChild(helper);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(value) {
+      return String(value ?? '').replace(/"/g, '&quot;');
+    }
+
+    let toastTimeout = null;
+    function showToast(text, kind = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const msg = document.getElementById('toastMessage');
+      if (!banner || !msg) return;
+
+      msg.textContent = text;
+      banner.classList.remove('hidden');
+
+      if (kind === 'success') {
+        banner.className = 'fixed bottom-5 right-5 z-50 max-w-sm w-full px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900 no-print';
+      } else if (kind === 'error') {
+        banner.className = 'fixed bottom-5 right-5 z-50 max-w-sm w-full px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 bg-rose-50 border-rose-200 text-rose-900 no-print';
+      } else {
+        banner.className = 'fixed bottom-5 right-5 z-50 max-w-sm w-full px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 bg-blue-50 border-blue-200 text-blue-900 no-print';
+      }
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => hideToast(), 3800);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    Object.assign(window, {
+      goToPage,
+      nextPage,
+      prevPage,
+      copyParentShareLink,
+      handleParentVerificationSubmit,
+      logoutParentSession,
+      clearPage2Search,
+      renderPage2SearchResults,
+      selectActiveSection,
+      handleDirectorPinSubmit,
+      lockDirectorPortal,
+      publishSelectedSection,
+      unpublishSelectedSection,
+      updateSectionField,
+      onTeacherGalleryFileChange,
+      clearTeacherPhoto,
+      switchRosterSubView,
+      setAnalysisScope,
+      renderSectionRosterTable,
+      onStudentGalleryFileChange,
+      clearStudentPhoto,
+      openScoreEditorModal,
+      closeScoreEditorModal,
+      updateModalLiveSummaries,
+      saveScoreEditorModal,
+      exportFullCloudBackupJSON,
+      exportActiveSectionCSV,
+      copyStudentCode,
+      showToast,
+      hideToast
+    });
+
+    // =========================================================================
+    // 10. BOOT APPLICATION & AUTHENTICATION INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      appState = createInitialState();
+      refreshHeaderDirectorBadge();
+
+      if (window.location.hash === '#prime-bridge-parents') {
+        goToPage(2);
+      } else {
+        goToPage(1);
+      }
+
+      if (!isConfigured || !auth) {
+        updateCloudBadge('error', 'Setup Firebase Config');
+        return;
+      }
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.warn('Initial auth notice:', err);
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        isDirectorUnlocked = Boolean(user && !user.isAnonymous);
+        refreshHeaderDirectorBadge();
+        if (user) {
+          if (isDirectorUnlocked) {
+            await seedCloudSectionsIfEmpty();
+          }
+          startCloudListeners();
+        }
+        if (currentPage === 2) renderPage2SearchResults();
+        if (currentPage === 3) {
+          syncDirectorPinUI();
+          syncSectionMetaInputs();
+          renderSectionRosterTable();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
